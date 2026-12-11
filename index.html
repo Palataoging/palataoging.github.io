@@ -151,6 +151,45 @@
   .lang button{font:800 12px Montserrat,"Avenir Next",sans-serif;border:0;background:none;color:var(--peri-d);padding:6px 11px;border-radius:999px;cursor:pointer}
   .lang button.on{background:var(--peri-d);color:#fff}
   .avatar.c-yellow{color:var(--ink)}
+  .who-s{display:block;font-size:12px;font-weight:700;color:var(--peri-d);margin-top:2px}
+  .promo .who{padding:12px 18px;background:#F5EFFF;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
+  .promo .who b{display:block;font:800 11px Montserrat,"Avenir Next",sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--purple);margin-bottom:3px}
+  .sec{padding:14px 18px;border-bottom:1px solid var(--line)}
+  .sec h3,.calc h3{font:900 12px Montserrat,"Avenir Next",sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--peri-d);margin-bottom:10px}
+  .vlist{display:grid;gap:8px}
+  .vbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .vbtn.sel{border-color:var(--purple);background:#F5EFFF}
+  .vbtn:disabled{opacity:.45;cursor:default}
+  .vbtn b{font-size:14px}
+  .vbtn small{display:block;font-size:12px;color:var(--pink);font-weight:800;margin-top:1px}
+  .vbtn .p{font-weight:800;white-space:nowrap;font-size:14px}
+  .eng{font-size:13px;font-weight:800;margin-bottom:8px}
+  .specs{list-style:none;display:grid;gap:5px;font-size:13.5px}
+  .specs li{padding-left:16px;position:relative;line-height:1.35}
+  .specs li::before{content:"";position:absolute;left:1px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .addsnote{font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 9px 4px 5px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+  .chip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+  .calc{padding:16px 18px 6px;background:linear-gradient(180deg,#FFF8DC,#fff 60%);border-bottom:1px solid var(--line)}
+  .calc label{margin:6px 0 0}
+  .seg{display:flex;gap:6px;margin:6px 0 8px}
+  .seg button{flex:1;font:inherit;font-size:14px;font-weight:800;padding:9px 0;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .seg button.on{background:var(--peri-d);border-color:var(--peri-d);color:#fff}
+  #ownWrap input{padding:10px 12px;margin-bottom:4px}
+  .big{margin-top:8px;padding:14px;border-radius:14px;background:var(--ink);color:#fff;text-align:center}
+  .big small{display:block;font-size:11px;opacity:.75;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+  .big b{display:block;font:900 34px/1.15 Montserrat,"Avenir Next",sans-serif;color:var(--yellow)}
+  .big b span{font-size:15px;color:#fff;opacity:.85;font-weight:700}
+  .big > span{font-size:12.5px;opacity:.85}
+  .afterreb{margin-top:8px;text-align:center;font-size:13.5px;font-weight:800;color:var(--pink)}
+  .brk{margin-top:10px;font-size:13px;display:grid;gap:5px}
+  .brk div{display:flex;justify-content:space-between;gap:8px}
+  .brk div span:last-child{font-weight:800;white-space:nowrap}
+  .brk .ins{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+  details.docs{padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px}
+  details.docs summary{font-weight:800;cursor:pointer;color:var(--peri-d)}
+  details.docs ul{margin:8px 0 0 18px;display:grid;gap:4px}
 </style>
 </head>
 <body>
@@ -297,56 +336,103 @@ const SAS = [
   {name:"Zaty",    phone:"01116049298", years:2, color:"orange"},
 ];
 
-// Source: JESON DEC 2026 Proton MASB pricelist (Saga block is still labelled NOV 2026).
-// rows: [variant, OTR price w/o insurance, cash rebate, monthly @9 yrs, soldOut]
 const MODELS = [
-  {id:"saga", name:"Proton Saga", testdrive:true, month:{ms:"Nov 2026",en:"Nov 2026"},
-   tag:{ms:"Serba baharu",en:"All-new"},
+  // Source: JESON DEC 2026 Proton MASB pricelist (Saga block still labelled NOV 2026).
+  // rate = flat % a year (pricelist: 3.00% Saga, 2.35% X50/X70/X90/S70). price = OTR without insurance.
+  // spec = equipment for the first variant, then what each next variant adds.
+  {id:"saga", name:"Proton Saga", testdrive:true, rate:3.00, month:{ms:"Nov 2026",en:"Nov 2026"},
+   badge:{ms:"Serba baharu",en:"All-new"},
+   who:{ms:"Kereta pertama · first jobber",en:"First car · first jobbers"},
+   audience:{ms:"Pemilik kereta pertama, first jobber dan sesiapa yang mahukan kereta permulaan yang mampu milik dan mudah dijaga.",
+             en:"First-time car owners, first jobbers and anyone who wants an affordable, easy-to-own entry-level car."},
+   engine:"1.5L i-GT · 4-speed auto (Premium: CVT)",
    perks:{ms:["Rebat tunai sehingga RM2,000","Rebat tambahan trade-in RM300","Waranti 5 tahun / 150,000 km · 3x caj buruh percuma"],
           en:["Cash rebate up to RM2,000","Extra trade-in rebate RM300","5-year / 150,000 km warranty · 3x free labour"]},
-   rows:[["1.5 i-GT Standard AT","RM40,990","RM500","RM433"],
-         ["1.5 i-GT Executive AT","RM46,990","RM1,500","RM497"],
-         ["1.5 i-GT Premium CVT","RM51,990","RM2,000","RM550"]]},
-  {id:"s70mc2", name:"Proton S70 MC2", testdrive:true,
-   tag:{ms:"Model 2026 · baru",en:"2026 model · new"},
+   colours:["Snow White","Armour Silver","Ruby Red","Space Grey","Marine Blue"],
+   variants:[
+     {v:"1.5 i-GT Standard AT", price:40990, reb:500, spec:["1.5L i-GT engine, 4-speed auto","14\" alloy wheels","Full LED projector headlamps & LED rear lamps","Keyless entry & push start","7\" TFT meter","Bluetooth audio","2 airbags · rear parking sensors"]},
+     {v:"1.5 i-GT Executive AT", price:46990, reb:1500, spec:["15\" alloy wheels","LED daytime running lights · auto headlamps","16\" integrated dual screen","Wireless Apple CarPlay & Android Auto","Reverse camera · front parking sensors","4 speakers · 3 USB ports"]},
+     {v:"1.5 i-GT Premium CVT", price:51990, reb:2000, spec:["CVT gearbox","15\" dual-tone alloy wheels","Full LED rear tail light bar","Dual-tone leatherette seats & steering","6 airbags","ADAS: AEB, FCW, LDW, auto high beam, RCW, DOW, RCTA, LCA"]}]},
+  {id:"s70mc2", name:"Proton S70 MC2", testdrive:true, rate:2.35,
+   badge:{ms:"Model 2026 · baru",en:"2026 model · new"},
+   who:{ms:"Naik taraf sedan · profesional muda",en:"Sedan upgrade · young professionals"},
+   audience:{ms:"Profesional muda, pasangan dan pemandu sedan yang mahu naik taraf: kabin lebih luas, teknologi moden dan rasa lebih sporty & premium, tanpa perlu ke harga SUV.",
+             en:"Young professionals, couples and sedan drivers upgrading for more cabin space, modern tech and a sportier, more refined feel, without paying SUV prices."},
+   engine:"1.5 i-GT · CVT",
    perks:{ms:["Rebat tunai RM3,000","Rebat tambahan trade-in sehingga RM1,000","6x caj buruh servis PERCUMA","Waranti 5 tahun, tanpa had jarak"],
           en:["Cash rebate RM3,000","Extra trade-in rebate up to RM1,000","6x FREE service labour","5-year unlimited-mileage warranty"]},
-   rows:[["1.5 i-GT Lite CVT","RM61,800","RM3,000","RM624"],
-         ["1.5 i-GT Prime CVT","RM64,800","RM3,000","RM654"]]},
-  {id:"s70mc1", name:"Proton S70 MC1", testdrive:true,
-   tag:{ms:"Stok terhad",en:"Limited stock"},
+   colours:["Snow White","Space Grey","Armour Silver","Marine Blue","Quartz Black"],
+   variants:[{v:"1.5 i-GT Lite CVT", price:61800, reb:3000},{v:"1.5 i-GT Prime CVT", price:64800, reb:3000}]},
+  {id:"s70mc1", name:"Proton S70 MC1", testdrive:true, rate:2.35,
+   badge:{ms:"Stok terhad",en:"Limited stock"},
+   who:{ms:"Sedan turbo · rebat besar",en:"Turbo sedan · big rebate"},
+   audience:{ms:"Profesional muda, pasangan dan pemandu sedan yang mahu naik taraf ke sedan turbo yang luas dan moden, dengan rebat besar selagi stok ada.",
+             en:"Young professionals, couples and upgrading sedan drivers who want a roomy, modern turbo sedan, with a big rebate while stocks last."},
+   engine:"1.5TD turbo",
    perks:{ms:["Rebat tunai RM9,000","Rebat tambahan trade-in sehingga RM1,000","Selagi stok masih ada"],
           en:["Cash rebate RM9,000","Extra trade-in rebate up to RM1,000","While stocks last"]},
-   rows:[["1.5TD Premium","RM81,800","RM9,000","RM826",true],
-         ["1.5TD Flagship","RM91,800","RM9,000","RM927",true],
-         ["1.5TD Flagship X","RM96,800","RM9,000","RM978"]]},
-  {id:"s70rs", name:"Proton S70 RS", testdrive:false,
-   tag:{ms:"Early bird",en:"Early bird"},
+   colours:["Snow White","Space Grey","Armour Silver","Marine Blue","Quartz Black"],
+   variants:[{v:"1.5TD Premium", price:81800, reb:9000, sold:true},{v:"1.5TD Flagship", price:91800, reb:9000, sold:true},{v:"1.5TD Flagship X", price:96800, reb:9000}]},
+  {id:"s70rs", name:"Proton S70 RS", testdrive:false, rate:2.35,
+   badge:{ms:"Early bird",en:"Early bird"},
+   who:{ms:"Sedan paling sporty",en:"The sportiest sedan"},
+   audience:{ms:"Profesional muda dan pemandu sedan yang mahu ruang dan teknologi S70 dengan gaya paling sporty.",
+             en:"Young professionals and upgrading sedan drivers who want the S70's space and tech with the sportiest styling."},
+   engine:"1.5TD turbo",
    perks:{ms:["Rebat Early Bird RM5,000","Rebat tambahan trade-in sehingga RM2,000"],
           en:["Early Bird rebate RM5,000","Extra trade-in rebate up to RM2,000"]},
-   rows:[["1.5TD Premium","RM82,800","RM5,000","RM836"],
-         ["1.5TD Sportline","RM86,800","RM5,000","RM877"]]},
-  {id:"x50", name:"Proton X50", testdrive:true,
-   tag:{ms:"SUV · baru",en:"SUV · new"},
+   colours:["Snow White","Armour Silver","Jet Grey","Quartz Black","Marine Blue"],
+   variants:[{v:"1.5TD Premium", price:82800, reb:5000},{v:"1.5TD Sportline", price:86800, reb:5000}]},
+  {id:"x50", name:"Proton X50", testdrive:true, rate:2.35,
+   badge:{ms:"SUV · baru",en:"SUV · new"},
+   who:{ms:"SUV kompak · keluarga muda",en:"Compact SUV · young families"},
+   audience:{ms:"Orang muda, profesional bandar dan keluarga kecil atau muda (umur 20-an hingga 40-an) yang mahukan SUV kompak bergaya, penuh teknologi dan bertenaga.",
+             en:"Young adults, urban professionals and small or young families (20s to 40s) who want a stylish, tech-packed compact SUV with punchy performance."},
+   engine:"1.5TD turbo · 7-speed DCT",
    perks:{ms:["Rebat tunai sehingga RM12,000","Rebat tambahan trade-in RM2,000","Waranti 5 tahun tanpa had jarak · data 2GB/bulan 5 tahun"],
           en:["Cash rebate up to RM12,000","Extra trade-in rebate RM2,000","5-year unlimited-mileage warranty · 2GB data/month for 5 years"]},
-   rows:[["1.5TD Executive","RM91,800","RM9,000","RM927"],
-         ["1.5TD Premium","RM103,800","RM10,000","RM1,048"],
-         ["1.5TD Flagship","RM115,300","RM12,000","RM1,164"]]},
-  {id:"x70", name:"Proton X70", testdrive:true,
-   tag:{ms:"SUV",en:"SUV"},
+   colours:["Snow White","Space Grey","Armour Silver","Quartz Black","Bayou Green"],
+   variants:[
+     {v:"1.5TD Executive", price:91800, reb:9000, spec:["1.5TD turbo engine · 7-speed DCT","17\" alloy wheels","LED headlamps & rear tail light bar","14.6\" screen · Apple CarPlay & Android Auto","8.88\" digital meter · auto air-con","Reverse camera · 6 airbags","Remote engine start · electric parking brake","Lane Change Assist, Rear Collision Warning, RCTA, Door Opening Warning"]},
+     {v:"1.5TD Premium", price:103800, reb:10000, spec:["18\" alloy wheels · power tailgate","Leatherette seats · 6-way power driver seat","360° HD camera with 180° transparent view","Full ADAS: AEB, adaptive cruise with Stop & Go, lane keeping, auto high beam","Auto Parking Assist · wireless charger","Ambient lighting · tyre pressure monitor"]},
+     {v:"1.5TD Flagship", price:115300, reb:12000, spec:["Panoramic sunroof","Dual-tone exterior & interior","Sporty spoiler"]}]},
+  {id:"x70", name:"Proton X70", testdrive:true, rate:2.35,
+   badge:{ms:"SUV",en:"SUV"},
+   who:{ms:"SUV keluarga 4–5 orang",en:"Family SUV for 4–5"},
+   audience:{ms:"Pasangan dan keluarga 4–5 orang yang mahukan SUV saiz sederhana yang lebih luas dan selesa, untuk perjalanan jauh dan harian.",
+             en:"Couples and families of four to five who want a roomier, more comfortable mid-size SUV for highway cruising and everyday family trips."},
+   engine:"1.5TD turbo",
    perks:{ms:["Rebat tunai sehingga RM11,000","Rebat tambahan trade-in RM2,000"],
           en:["Cash rebate up to RM11,000","Extra trade-in rebate RM2,000"]},
-   rows:[["1.5TD Executive MC3","RM108,800","RM9,000","RM1,099"],
-         ["1.5TD Premium MC3","RM121,800","RM11,000","RM1,230"]]},
-  {id:"x90", name:"Proton X90", testdrive:true,
-   tag:{ms:"SUV 6/7 tempat duduk",en:"6/7-seater SUV"},
+   colours:["Snow White","Armour Silver","Jet Grey","Marine Blue"],
+   variants:[{v:"1.5TD Executive MC3", price:108800, reb:9000},{v:"1.5TD Premium MC3", price:121800, reb:11000}]},
+  {id:"x90", name:"Proton X90", testdrive:true, rate:2.35,
+   badge:{ms:"SUV 6/7 tempat duduk",en:"6/7-seater SUV"},
+   who:{ms:"Keluarga besar · 6/7 tempat duduk",en:"Big families · 6/7 seats"},
+   audience:{ms:"Keluarga besar atau tiga generasi yang perlukan SUV 6/7 tempat duduk: ruang, keselesaan penumpang dan perjalanan jauh.",
+             en:"Larger or multi-generational families who need a 6/7-seater SUV built for space, passenger comfort and long-distance trips."},
+   engine:"1.5TD turbo · 6 or 7 seats",
    perks:{ms:["Rebat tunai RM7,000","Rebat tambahan trade-in RM2,000"],
           en:["Cash rebate RM7,000","Extra trade-in rebate RM2,000"]},
-   rows:[["1.5TD Lite","RM108,800","RM7,000","RM1,099"],
-         ["1.5TD Prime","RM118,800","RM7,000","RM1,200"],
-         ["1.5TD Prime X","RM124,800","RM7,000","RM1,260"]]},
+   colours:["Snow White","Armour Silver","Jet Grey","Quartz Black","Marine Blue"],
+   variants:[{v:"1.5TD Lite", price:108800, reb:7000},{v:"1.5TD Prime", price:118800, reb:7000},{v:"1.5TD Prime X", price:124800, reb:7000}]},
 ];
+const COLOUR_HEX = {"Snow White":"#F4F4F1","Armour Silver":"#BFC3C7","Space Grey":"#6A6E73","Quartz Black":"#1B1C1F",
+  "Bayou Green":"#4E5A44","Ruby Red":"#9A1C23","Marine Blue":"#1E3D6D","Jet Grey":"#3D4146"};
+
+/* ---- Monthly instalment, same rules as the TopSales calculator ---- */
+const rm = n => "RM" + Math.round(n).toLocaleString("en-MY");
+const monthly = (loan, r, y) => loan > 0 ? Math.ceil(loan * (1 + r/100*y) / (12*y)) : 0;
+const dep10 = price => price - Math.floor(price*0.9/100)*100;          // 90% loan, rounded down to RM100
+const insEstSabah = p => Math.round((220 + (Math.ceil(p/1000)-1)*20.30) * 1.06 + 10);   // 1401–1650cc tariff, no NCD
+function flatToEir(f, n){ const N=n*12, pay=(1+f/100*n)/N; let lo=0, hi=.05;
+  for(let k=0;k<80;k++){ const i=(lo+hi)/2; i/(1-Math.pow(1+i,-N))>pay ? hi=i : lo=i } return (lo+hi)/2*1200; }
+function quote(m, vi, opt){
+  const v = m.variants[vi], y = opt.y;
+  const calc = price => { const dep = opt.dep==="own" ? Math.min(opt.own||0, price) : dep10(price);
+                          return {price, dep, loan: price-dep, mo: monthly(price-dep, m.rate, y)}; };
+  return {v, y, rate:m.rate, eir:flatToEir(m.rate, y), ins:insEstSabah(v.price), full:calc(v.price), reb:calc(v.price - v.reb)};
+}
 const SERVICE_CARS = ["Saga","Persona","Iriz","Exora","S70","X50","X70","X90","e.MAS 7"];
 const TIMES = ["9:00 AM","10:00 AM","11:00 AM","12:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM"];
 
@@ -358,7 +444,7 @@ const T = {
   ms:{
     official:"Pasukan SA rasmi", footer:"Pasukan Sales Advisor",
     h_start:"Hai! Apa yang boleh <em>kami bantu?</em>", s_start:"Pilih satu",
-    i_promo:"Promosi Bulan Ini", badge:"Dis", d_promo:"Rebat & tawaran terkini",
+    i_promo:"Promosi Bulan Ini", badge:"Dis", d_promo:"Rebat, harga & kira ansuran bulanan",
     i_testdrive:"Pandu Uji", d_testdrive:"Tempah pandu uji",
     i_service:"Temujanji Servis", d_service:"Tempah slot servis kereta anda",
     i_tradein:"Nilai Trade-In", d_tradein:"Dapatkan harga trade-in kereta lama",
@@ -367,7 +453,7 @@ const T = {
     h_model_trade:"Nak tukar ke <em>model apa?</em>", s_model:"Pilih model yang anda minati",
     promo_of:"Promosi", fiesta:"Year-End Drive Fiesta",
     th_var:"Varian", th_otr:"Harga OTR", th_reb:"Rebat", sold:"Habis dijual", from:"Ansuran dari", per:"/bulan*",
-    fine:"Harga OTR tanpa insurans (Sabah), pinjaman 90% · *Anggaran ansuran 9 tahun, tertakluk kelulusan bank. Selagi stok masih ada · T&amp;C dikenakan.",
+    fine:"Harga OTR tanpa insurans (Sabah). Rebat selagi stok masih ada · T&amp;C dikenakan.",
     h_when:"Bila <em>sesuai?</em>", s_when_td:"Pilih tarikh & masa pandu uji", s_when_sv:"Bila nak hantar kereta untuk servis?",
     l_date:"Tarikh", l_time:"Masa", e_when:"Sila pilih tarikh dan masa.",
     h_details:"Kereta <em>anda</em>", s_details:"Untuk temujanji servis",
@@ -381,6 +467,15 @@ const T = {
     sa_role:"Sales Advisor · Proton Melinau Auto Inanam", years:n=>`${n} tahun pengalaman`,
     next:"Seterusnya →", interested:"Saya berminat →", pick_sa:"Pilih SA dahulu",
     lbl:{promo:"Promosi bulan ini",testdrive:"Pandu uji",service:"Temujanji servis",tradein:"Nilai trade-in",other:"Soalan lain"},
+    who_h:"Sesuai untuk", pick_var:"Pilih varian", equip:"Kelengkapan utama", adds:v=>`Semua dari ${v}, tambah:`, colours:"Warna",
+    calc_h:"Kira ansuran bulanan", dep_h:"Deposit", dep_own:"Jumlah sendiri", dep_own_l:"Deposit anda (RM)", tenure:"Tempoh pinjaman", yrs:n=>`${n} thn`,
+    est:"Anggaran ansuran", per_mo:"/bulan", after_reb:(r,m)=>`Jika rebat ${r} ditolak: ~${m}/bulan`,
+    b_price:"Harga OTR (tanpa insurans)", b_dep:"Deposit", b_loan:"Jumlah pinjaman", b_rate:(r,e)=>`Kadar ${r.toFixed(2)}% flat setahun (≈${e.toFixed(2)}% EIR)`,
+    ins:v=>`Insurans tahun pertama: anggaran ${v} (Sabah, tanpa NCD), dibayar berasingan.`,
+    calc_fine:"Anggaran sahaja. Kadar dan kelulusan tertakluk kepada bank. SA anda akan beri sebut harga tepat.",
+    docs_h:"Dokumen untuk permohonan loan",
+    docs:["Salinan IC & lesen memandu","Slip gaji 3 bulan terkini (gaji tetap) atau 6 bulan (gaji tidak tetap)","Penyata KWSP terkini, atau penyata bank 3 bulan (gaji tetap) / 6 bulan (tidak tetap)"],
+    m_var:"Varian", m_calc:"Anggaran ansuran", calc_line:(mo,y,dep)=>`${mo}/bulan (${y} thn, deposit ${dep})`,
     follow:"Ikuti kami",
     m_src:"Sumber",
     req:"Permintaan", m_model:"Model", m_offer:"Promosi dilihat", m_target:"Mahu tukar ke", m_name:"Nama", m_tel:"No. telefon",
@@ -396,7 +491,7 @@ const T = {
   en:{
     official:"Official SA team", footer:"Sales Advisor team",
     h_start:"Hi! How can <em>we help?</em>", s_start:"Choose one",
-    i_promo:"Monthly Promotions", badge:"Dec", d_promo:"Latest rebates & offers",
+    i_promo:"Monthly Promotions", badge:"Dec", d_promo:"Rebates, prices & monthly instalments",
     i_testdrive:"Test Drive", d_testdrive:"Book a test drive",
     i_service:"Service Appointment", d_service:"Book a service slot for your car",
     i_tradein:"Trade-In Valuation", d_tradein:"Get a price for your current car",
@@ -405,7 +500,7 @@ const T = {
     h_model_trade:"Upgrading to <em>which model?</em>", s_model:"Choose the model you're interested in",
     promo_of:"Promotion", fiesta:"Year-End Drive Fiesta",
     th_var:"Variant", th_otr:"OTR price", th_reb:"Rebate", sold:"Sold out", from:"Monthly from", per:"*",
-    fine:"OTR price without insurance (Sabah), 90% loan · *Estimated 9-year instalment, subject to bank approval. While stocks last · T&amp;C apply.",
+    fine:"OTR price without insurance (Sabah). Rebates while stocks last · T&amp;C apply.",
     h_when:"When suits <em>you?</em>", s_when_td:"Choose a date & time for your test drive", s_when_sv:"When would you like to bring your car in?",
     l_date:"Date", l_time:"Time", e_when:"Please choose a date and time.",
     h_details:"Your <em>car</em>", s_details:"For your service appointment",
@@ -419,6 +514,15 @@ const T = {
     sa_role:"Sales Advisor · Proton Melinau Auto Inanam", years:n=>`${n} years' experience`,
     next:"Next →", interested:"I'm interested →", pick_sa:"Choose an SA first",
     lbl:{promo:"Monthly promotion",testdrive:"Test drive",service:"Service appointment",tradein:"Trade-in valuation",other:"Other question"},
+    who_h:"Who it's for", pick_var:"Choose a variant", equip:"Key equipment", adds:v=>`Everything in ${v}, plus:`, colours:"Colours",
+    calc_h:"Monthly instalment calculator", dep_h:"Deposit", dep_own:"Own amount", dep_own_l:"Your deposit (RM)", tenure:"Loan period", yrs:n=>`${n} yrs`,
+    est:"Estimated instalment", per_mo:"/month", after_reb:(r,m)=>`With the ${r} rebate taken off: ~${m}/month`,
+    b_price:"OTR price (without insurance)", b_dep:"Deposit", b_loan:"Loan amount", b_rate:(r,e)=>`Rate ${r.toFixed(2)}% flat a year (≈${e.toFixed(2)}% EIR)`,
+    ins:v=>`First-year insurance: about ${v} (Sabah, no NCD), paid separately.`,
+    calc_fine:"Estimate only. Rate and approval are subject to the bank. Your SA will give you the exact quote.",
+    docs_h:"Documents for a loan application",
+    docs:["Copy of IC & driving licence","Latest 3 months' payslips (fixed income) or 6 months (variable income)","Latest EPF statement, or 3 months' (fixed) / 6 months' (variable) bank statements"],
+    m_var:"Variant", m_calc:"Estimated instalment", calc_line:(mo,y,dep)=>`${mo}/month (${y} yrs, deposit ${dep})`,
     follow:"Follow us",
     m_src:"Source",
     req:"Request", m_model:"Model", m_offer:"Promo seen", m_target:"Upgrading to", m_name:"Name", m_tel:"Phone",
@@ -438,7 +542,7 @@ const FLOWS = {
   promo:["start","model","promo","contact","sa"], testdrive:["start","model","when","contact","sa"],
   service:["start","details","when","contact","sa"], tradein:["start","model","contact","sa"], other:["start","contact","sa"],
 };
-const S = {intent:null, model:null, date:"", time:"", name:"", phone:"", car:"", plate:"", sa:null};
+const S = {vi:0, y:9, dep:"10", own:"", intent:null, model:null, date:"", time:"", name:"", phone:"", car:"", plate:"", sa:null};
 let flow = ["start"], idx = 0;
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let LANG = store.get("pg_lang") || ((navigator.language||"").toLowerCase().startsWith("en") ? "en" : "ms");
@@ -498,9 +602,11 @@ function renderModels(){
   const list = MODELS.filter(m => !td || m.testdrive);
   $("#modelGrid").innerHTML = list.map(m=>`
     <button class="tile${S.model===m.id?" sel":""}" data-m="${m.id}">
-      <span class="t">${m.name}</span><span class="d">${m.tag[LANG]}</span>
+      <span class="t">${m.name}</span><span class="who-s">${m.who[LANG]}</span><span class="d">${m.badge[LANG]}</span>
     </button>`).join("");
-  $("#modelGrid").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{ S.model=b.dataset.m; go(); });
+  $("#modelGrid").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{
+    if(S.model!==b.dataset.m){ S.model=b.dataset.m; S.vi=Math.max(0, model().variants.findIndex(v=>!v.sold)); }
+    go(); });
 }
 const model = () => MODELS.find(m=>m.id===S.model);
 
@@ -508,17 +614,54 @@ const model = () => MODELS.find(m=>m.id===S.model);
 function renderPromo(){
   const m = model();
   const month = m.month ? m.month[LANG] : (LANG==="ms" ? "Disember 2026" : "December 2026");
+  const v = m.variants[S.vi], prev = S.vi>0 ? m.variants[S.vi-1].v : "";
+  // equipment: everything up to the chosen variant, shown as base list + "plus" list
+  const specBase = (m.variants[0].spec||[]), specAdd = S.vi>0 ? (v.spec||[]) : [];
+  const specHtml = m.variants[0].spec ? (S.vi===0
+      ? `<ul class="specs">${specBase.map(s=>`<li>${s}</li>`).join("")}</ul>`
+      : `<p class="addsnote">${t("adds")(prev)}</p><ul class="specs">${specAdd.map(s=>`<li>${s}</li>`).join("")}</ul>`) : "";
   $("#promoCard").innerHTML = `
     <div class="promo">
       <div class="top"><p>${t("promo_of")} ${month} · ${t("fiesta")}</p><h2>${m.name}</h2></div>
+      <div class="who"><b>${t("who_h")}</b>${m.audience[LANG]}</div>
       <div class="perks">${m.perks[LANG].map(p=>`<div class="perk">${p}</div>`).join("")}</div>
-      <table>
-        <tr class="th"><td>${t("th_var")}</td><td>${t("th_otr")}</td><td>${t("th_reb")}</td></tr>
-        ${m.rows.map(([n,otr,reb,mo,sold])=>`<tr${sold?' class="sold"':''}>
-          <td>${n}${sold?`<span class="soldtag">${t("sold")}</span>`:`<span class="mo">${t("from")} ${mo}${t("per")}</span>`}</td>
-          <td>${otr}</td><td class="reb">-${reb}</td></tr>`).join("")}
-      </table>
+      <div class="sec"><h3>${t("pick_var")}</h3><div class="vlist">
+        ${m.variants.map((x,i)=>`<button class="vbtn${i===S.vi?" sel":""}" data-vi="${i}"${x.sold?" disabled":""}>
+          <span><b>${x.v}</b>${x.sold?`<span class="soldtag">${t("sold")}</span>`:`<small>${t("th_reb")} -${rm(x.reb)}</small>`}</span>
+          <span class="p">${rm(x.price)}</span></button>`).join("")}
+      </div></div>
+      <div class="sec"><h3>${t("equip")}</h3><p class="eng">⚙︎ ${m.engine}</p>${specHtml}
+        <div class="chips">${m.colours.map(c=>`<span class="chip"><i style="background:${COLOUR_HEX[c]||"#ccc"}"></i>${c}</span>`).join("")}</div></div>
+      <div class="calc"><h3>${t("calc_h")}</h3>
+        <label>${t("dep_h")}</label>
+        <div class="seg" id="segDep"><button data-dep="10" class="${S.dep==="10"?"on":""}">10%</button><button data-dep="own" class="${S.dep==="own"?"on":""}">${t("dep_own")}</button></div>
+        <div id="ownWrap" class="${S.dep==="own"?"":"hidden"}"><input id="ownDep" inputmode="numeric" placeholder="${t("dep_own_l")}" value="${S.own}"></div>
+        <label>${t("tenure")}</label>
+        <div class="seg" id="segY">${[5,7,9].map(y=>`<button data-y="${y}" class="${S.y===y?"on":""}">${t("yrs")(y)}</button>`).join("")}</div>
+        <div id="calcRes"></div>
+        <p class="fine" style="padding:8px 0 0">${t("calc_fine")}</p>
+      </div>
+      <details class="docs"><summary>${t("docs_h")}</summary><ul>${t("docs").map(d=>`<li>${d}</li>`).join("")}</ul></details>
       <p class="fine">${t("fine")}</p>
+    </div>`;
+  $("#promoCard").querySelectorAll(".vbtn").forEach(b=>b.onclick=()=>{ S.vi=+b.dataset.vi; renderPromo(); });
+  $("#segDep").querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.dep=b.dataset.dep; renderPromo(); if(S.dep==="own") $("#ownDep").focus(); });
+  $("#segY").querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.y=+b.dataset.y; renderPromo(); });
+  $("#ownDep").oninput = e => { S.own = e.target.value.replace(/[^\d]/g,""); renderCalc(); };
+  renderCalc();
+}
+const curQuote = () => quote(model(), S.vi, {y:S.y, dep:S.dep, own:+S.own||0});
+function renderCalc(){
+  const q = curQuote(), f = q.full;
+  $("#calcRes").innerHTML = `
+    <div class="big"><small>${t("est")}</small><b>${rm(f.mo)}<span>${t("per_mo")}</span></b><span>${q.v.v} · ${t("yrs")(q.y)}</span></div>
+    <p class="afterreb">${t("after_reb")(rm(q.v.reb), rm(q.reb.mo))}</p>
+    <div class="brk">
+      <div><span>${t("b_price")}</span><span>${rm(f.price)}</span></div>
+      <div><span>${t("b_dep")}</span><span>${rm(f.dep)}</span></div>
+      <div><span>${t("b_loan")}</span><span>${rm(f.loan)}</span></div>
+      <div><span>${t("b_rate")(q.rate, q.eir)}</span><span></span></div>
+      <span class="ins">${t("ins")(rm(q.ins))}</span>
     </div>`;
 }
 
@@ -561,7 +704,12 @@ function points(){
   // [label, value] pairs: the facts the SA needs, in point form
   const P = [], m = S.model && model();
   if(m) P.push([S.intent==="tradein" ? t("m_target") : t("m_model"), m.name]);
-  if(S.intent==="promo" && m) P.push([t("m_offer"), m.perks[LANG].slice(0,2).join(" + ")]);
+  if(S.intent==="promo" && m){
+    const q = curQuote();
+    P.push([t("m_var"), q.v.v]);
+    P.push([t("m_calc"), t("calc_line")(rm(q.full.mo), q.y, rm(q.full.dep))]);
+    P.push([t("m_offer"), m.perks[LANG].slice(0,2).join(" + ")]);
+  }
   if(S.name) P.unshift([t("m_name"), S.name]);
   if(S.intent==="service"){
     P.push([t("m_tel"), S.phone], [t("m_car"), SERVICE_CARS.includes(S.car) ? "Proton "+S.car : S.car]);
@@ -593,7 +741,7 @@ function logLead(sa){
     name: S.name,
     last4: S.phone.replace(/\D/g,"").slice(-4),   // only the last 4 digits ever leave the phone
     request: T.en.lbl[S.intent],
-    model: S.model ? model().name : (S.intent==="service" ? "Service: Proton "+S.car : ""),
+    model: S.model ? model().name + (S.intent==="promo" ? " " + model().variants[S.vi].v : "") : (S.intent==="service" ? "Service: Proton "+S.car : ""),
     sa: sa.name,
     source: SOURCE || "Direct",
     lang: LANG==="ms" ? "BM" : "EN",
