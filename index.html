@@ -350,8 +350,8 @@ const MODELS = [
 const SERVICE_CARS = ["Saga","Persona","Iriz","Exora","S70","X50","X70","X90","e.MAS 7"];
 const TIMES = ["9:00 AM","10:00 AM","11:00 AM","12:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM"];
 
-// Google Sheet lead log: paste the Apps Script web-app URL here (see work/landing/leads_sheet_setup.md).
-// Leave "" to switch logging off.
+// Lead log: our own Apps Script web app, which passes each lead on to the TopSales team app
+// (script: exports/leads_sheet/Code.gs). The TopSales key lives only in that script. "" = off.
 const LEADS_URL = "https://script.google.com/macros/s/AKfycbwN7--SdGLps_wObvza5vvO9NdlZKnDczD9Tn3xWNKRU7faCxspVZe8d0_YGylxIizd/exec";
 
 const T = {
@@ -597,6 +597,9 @@ function logLead(sa){
     sa: sa.name,
     source: SOURCE || "Direct",
     lang: LANG==="ms" ? "BM" : "EN",
+    when: S.date ? `${new Date(S.date+"T00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})} ${S.time}` : "",
+    car: S.intent==="service" ? (SERVICE_CARS.includes(S.car) ? "Proton "+S.car : S.car) : "",
+    plate: S.intent==="service" ? S.plate : "",
   };
   try{ navigator.sendBeacon(LEADS_URL, new Blob([JSON.stringify(lead)], {type:"text/plain"})); }catch(e){}
 }
