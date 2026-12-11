@@ -190,6 +190,8 @@
   details.docs{padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px}
   details.docs summary{font-weight:800;cursor:pointer;color:var(--peri-d)}
   details.docs ul{margin:8px 0 0 18px;display:grid;gap:4px}
+  .disc{margin:10px 0 8px;padding:10px 12px;border-radius:10px;background:#FFF1F6;border:1px solid #F7B8D2;font-size:12px;line-height:1.45;color:#6B2A45}
+  .foot-disc{margin-top:8px;font-size:11px;line-height:1.45;opacity:.85}
 </style>
 </head>
 <body>
@@ -311,7 +313,7 @@
     <a class="soc fb" href="https://www.facebook.com/ProtonInanam4S" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.7v8z"/></svg><span><b>Proton Melinau Auto 4S - Inanam, KK.</b><small>Facebook</small></span></a>
   </section>
 
-  <footer><b>Palatao.Ging</b> · <span data-t="footer"></span><br>Proton Melinau Auto Sdn Bhd, Inanam, Kota Kinabalu</footer>
+  <footer><b>Palatao.Ging</b> · <span data-t="footer"></span><br>Proton Melinau Auto Sdn Bhd, Inanam, Kota Kinabalu<p class="foot-disc" data-t="disclaimer"></p></footer>
 
   <div class="bar">
     <div class="in">
@@ -472,7 +474,8 @@ const T = {
     est:"Anggaran ansuran", per_mo:"/bulan", after_reb:(r,m)=>`Jika rebat ${r} ditolak: ~${m}/bulan`,
     b_price:"Harga OTR (tanpa insurans)", b_dep:"Deposit", b_loan:"Jumlah pinjaman", b_rate:(r,e)=>`Kadar ${r.toFixed(2)}% flat setahun (≈${e.toFixed(2)}% EIR)`,
     ins:v=>`Insurans tahun pertama: anggaran ${v} (Sabah, tanpa NCD), dibayar berasingan.`,
-    calc_fine:"Anggaran sahaja. Kadar dan kelulusan tertakluk kepada bank. SA anda akan beri sebut harga tepat.",
+    calc_fine:"<b>Penafian:</b> Ansuran bulanan di atas adalah anggaran sahaja. Jumlah sebenar, kadar faedah, deposit dan tempoh pinjaman tertakluk kepada kelulusan bank dan keadaan individu (pendapatan, rekod kredit, dll). SA anda akan beri sebut harga tepat.",
+    disclaimer:"Penafian: Semua harga, rebat, promosi dan anggaran ansuran di laman ini adalah untuk rujukan sahaja dan boleh berubah tanpa notis. Ansuran bulanan tertakluk kepada kelulusan bank dan keadaan individu. Sila hubungi SA kami untuk sebut harga rasmi.",
     docs_h:"Dokumen untuk permohonan loan",
     docs:["Salinan IC & lesen memandu","Slip gaji 3 bulan terkini (gaji tetap) atau 6 bulan (gaji tidak tetap)","Penyata KWSP terkini, atau penyata bank 3 bulan (gaji tetap) / 6 bulan (tidak tetap)"],
     m_var:"Varian", m_calc:"Anggaran ansuran", calc_line:(mo,y,dep)=>`${mo}/bulan (${y} thn, deposit ${dep})`,
@@ -519,7 +522,8 @@ const T = {
     est:"Estimated instalment", per_mo:"/month", after_reb:(r,m)=>`With the ${r} rebate taken off: ~${m}/month`,
     b_price:"OTR price (without insurance)", b_dep:"Deposit", b_loan:"Loan amount", b_rate:(r,e)=>`Rate ${r.toFixed(2)}% flat a year (≈${e.toFixed(2)}% EIR)`,
     ins:v=>`First-year insurance: about ${v} (Sabah, no NCD), paid separately.`,
-    calc_fine:"Estimate only. Rate and approval are subject to the bank. Your SA will give you the exact quote.",
+    calc_fine:"<b>Disclaimer:</b> The monthly instalment above is an estimate only. The actual amount, interest rate, deposit and loan period are subject to bank approval and your individual situation (income, credit record, etc.). Your SA will give you the exact quote.",
+    disclaimer:"Disclaimer: All prices, rebates, promotions and instalment estimates on this page are for reference only and may change without notice. Monthly instalments are subject to bank approval and individual circumstances. Please contact our SA for an official quotation.",
     docs_h:"Documents for a loan application",
     docs:["Copy of IC & driving licence","Latest 3 months' payslips (fixed income) or 6 months (variable income)","Latest EPF statement, or 3 months' (fixed) / 6 months' (variable) bank statements"],
     m_var:"Variant", m_calc:"Estimated instalment", calc_line:(mo,y,dep)=>`${mo}/month (${y} yrs, deposit ${dep})`,
@@ -639,7 +643,7 @@ function renderPromo(){
         <label>${t("tenure")}</label>
         <div class="seg" id="segY">${[5,7,9].map(y=>`<button data-y="${y}" class="${S.y===y?"on":""}">${t("yrs")(y)}</button>`).join("")}</div>
         <div id="calcRes"></div>
-        <p class="fine" style="padding:8px 0 0">${t("calc_fine")}</p>
+        <p class="disc">⚠️ ${t("calc_fine")}</p>
       </div>
       <details class="docs"><summary>${t("docs_h")}</summary><ul>${t("docs").map(d=>`<li>${d}</li>`).join("")}</ul></details>
       <p class="fine">${t("fine")}</p>
