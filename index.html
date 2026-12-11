@@ -212,6 +212,8 @@
   .promo .hero img{width:100%;max-width:380px;aspect-ratio:9/5;object-fit:contain;display:block;margin:0 auto}
   .stock.s-wait{color:#9A6700} .stock.s-soon{color:var(--blue)}
   .fomo.s-wait{background:#FFF3C4;color:#7A5600} .fomo.s-soon{background:#E3F1FE;color:#0B5CAD}
+  .brk .rebrow span:last-child{color:var(--pink)}
+  .brk .net{border-top:1px dashed var(--line);padding-top:5px;font-weight:800}
 </style>
 </head>
 <body>
@@ -370,8 +372,8 @@ const MODELS = [
    audience:{ms:"Pemilik kereta pertama, first jobber dan sesiapa yang mahukan kereta permulaan yang mampu milik dan mudah dijaga.",
              en:"First-time car owners, first jobbers and anyone who wants an affordable, easy-to-own entry-level car."},
    engine:"1.5L i-GT · 120PS / 150Nm", url:"https://www.proton.com/models/all-new-saga",
-   perks:{ms:["Rebat tunai sehingga RM2,000","Rebat tambahan trade-in RM300","Waranti 5 tahun / 150,000 km · 3x caj buruh percuma"],
-          en:["Cash rebate up to RM2,000","Extra trade-in rebate RM300","5-year / 150,000 km warranty · 3x free labour"]},
+   perks:{ms:["Rebat tunai sehingga RM2,000", "Tint PERCUMA (bernilai RM80)", "Rebat tambahan trade-in RM300", "3x upah servis PERCUMA (bernilai RM126) · waranti 5 tahun / 150,000 km", "Hadiah serahan: payung + baucar petrol RM20 (pembelian individu)"],
+          en:["Cash rebate up to RM2,000", "FREE window tint (worth RM80)", "Extra trade-in rebate RM300", "3x FREE service labour (worth RM126) · 5-year / 150,000 km warranty", "Delivery gift: umbrella + RM20 petrol voucher (individual purchase)"]},
    colours:["Snow White","Armour Silver","Ruby Red","Space Grey","Marine Blue"],
    variants:[
      {v:"1.5 i-GT Standard AT", price:40990, reb:500, spec:["1.5L i-GT engine, 4-speed auto","14\" alloy wheels","Full LED projector headlamps & LED rear lamps","Keyless entry & push start","7\" TFT meter","Bluetooth audio","2 airbags · rear parking sensors"]},
@@ -384,8 +386,8 @@ const MODELS = [
    audience:{ms:"Profesional muda, pasangan dan pemandu sedan yang mahu naik taraf: kabin lebih luas, teknologi moden dan rasa lebih sporty & premium, tanpa perlu ke harga SUV.",
              en:"Young professionals, couples and sedan drivers upgrading for more cabin space, modern tech and a sportier, more refined feel, without paying SUV prices."},
    engine:"1.5L i-GT · 120PS / 150Nm · 8-speed CVT", url:"https://www.proton.com/models/s70-prime-lite", highlights:["Leatherette seats & soft-touch interior", "Very spacious cabin with lots of storage", "Wireless Apple CarPlay & Android Auto", "Remote engine start", "Electric parking brake with auto brake hold", "5 USB ports (2 Type-C)", "Reverse camera · rear seat reminder", "6 airbags · Blind Spot Detection, Lane Change Assist, RCTA, Door Opening Warning, Rear Collision Warning", "Sport / Eco / Comfort drive modes"],
-   perks:{ms:["Rebat tunai RM3,000","Rebat tambahan trade-in sehingga RM1,000","6x caj buruh servis PERCUMA","Waranti 5 tahun, tanpa had jarak"],
-          en:["Cash rebate RM3,000","Extra trade-in rebate up to RM1,000","6x FREE service labour","5-year unlimited-mileage warranty"]},
+   perks:{ms:["Rebat Early Bird RM3,000", "Rebat trade-in RM800 (RM1,000 jika trade-in Proton)", "6x upah servis PERCUMA · waranti 5 tahun tanpa had jarak", "Hadiah serahan: payung + baucar petrol RM40 (pembelian individu)"],
+          en:["Early Bird rebate RM3,000", "Trade-in rebate RM800 (RM1,000 if you trade in a Proton)", "6x FREE service labour · 5-year unlimited-mileage warranty", "Delivery gift: umbrella + RM40 petrol voucher (individual purchase)"]},
    colours:["Snow White","Space Grey","Armour Silver","Marine Blue","Quartz Black"],
    variants:[{v:"1.5 i-GT Lite CVT", price:61800, reb:3000},{v:"1.5 i-GT Prime CVT", price:64800, reb:3000}]},
   {id:"s70mc1", img:"cars/s70.png", stock:"ready", name:"Proton S70 MC1", testdrive:true, rate:2.35,
@@ -395,8 +397,8 @@ const MODELS = [
    audience:{ms:"Profesional muda, pasangan dan pemandu sedan yang mahu naik taraf ke sedan turbo yang luas dan moden, dengan rebat besar selagi stok ada.",
              en:"Young professionals, couples and upgrading sedan drivers who want a roomy, modern turbo sedan, with a big rebate while stocks last."},
    engine:"1.5TD turbo · 181PS / 290Nm · 7-speed DCT", url:"https://www.proton.com/models/s70-flagship-premium", highlights:["17\" two-tone alloy wheels · sporty aerokit", "Sunroof · LED tail light bar", "12.3\" screen + 10.3\" digital meter", "Voice command \"Hi PROTON\" · PROTON Link 2.0 app", "Wireless charger · 5 USB ports", "6-way power driver seat", "Full ADAS: AEB, adaptive cruise with Stop & Go, lane keeping, blind spot detection", "360° HD camera with 3D display · 6 airbags · TPMS"],
-   perks:{ms:["Rebat tunai RM9,000","Rebat tambahan trade-in sehingga RM1,000","Selagi stok masih ada"],
-          en:["Cash rebate RM9,000","Extra trade-in rebate up to RM1,000","While stocks last"]},
+   perks:{ms:["Rebat tunai RM9,000", "Tint SunCool / Nano PERCUMA bernilai RM1,100", "Rebat trade-in RM800 (RM1,000 jika trade-in Proton)", "6x upah servis PERCUMA + pakej data internet 5 tahun", "Hadiah serahan: payung + baucar petrol RM40 (pembelian individu)"],
+          en:["Cash rebate RM9,000", "FREE SunCool / Nano tint worth RM1,100", "Trade-in rebate RM800 (RM1,000 if you trade in a Proton)", "6x FREE service labour + 5-year internet data package", "Delivery gift: umbrella + RM40 petrol voucher (individual purchase)"]},
    colours:["Snow White","Space Grey","Armour Silver","Marine Blue","Quartz Black"],
    variants:[{v:"1.5TD Premium", price:81800, reb:9000, sold:true},{v:"1.5TD Flagship", price:91800, reb:9000, sold:true},{v:"1.5TD Flagship X", price:96800, reb:9000, last:"Marine Blue"}]},
   {id:"s70rs", img:"cars/s70rs.png", stock:"soon", name:"Proton S70 RS", testdrive:false, rate:2.35,
@@ -406,19 +408,19 @@ const MODELS = [
    audience:{ms:"Profesional muda dan pemandu sedan yang mahu ruang dan teknologi S70 dengan gaya paling sporty.",
              en:"Young professionals and upgrading sedan drivers who want the S70's space and tech with the sportiest styling."},
    engine:"1.5TD turbo · 181PS / 290Nm · 7-speed DCT", url:"https://www.proton.com/models/s70-rs", highlights:["17\" dark alloy wheels with red brake calipers", "Black roof, mirrors & door handles · side skirts", "Dual-tone interior · red seatbelts · 256-colour ambient lights", "14.6\" screen · built-in TikTok, online navigation & music", "Voice command in BM & English", "540° HD camera", "Full ADAS: AEB, adaptive cruise with Stop & Go, lane keeping, blind spot detection", "Wireless charger · 6-way power driver seat · 6 airbags"],
-   perks:{ms:["Rebat Early Bird RM5,000","Rebat tambahan trade-in sehingga RM2,000"],
-          en:["Early Bird rebate RM5,000","Extra trade-in rebate up to RM2,000"]},
+   perks:{ms:["Rebat Early Bird RM5,000", "Rebat tambahan trade-in sehingga RM2,000", "6x upah servis PERCUMA + pakej data internet 5 tahun", "Hadiah serahan: payung + baucar petrol RM40 (pembelian individu)"],
+          en:["Early Bird rebate RM5,000", "Extra trade-in rebate up to RM2,000", "6x FREE service labour + 5-year internet data package", "Delivery gift: umbrella + RM40 petrol voucher (individual purchase)"]},
    colours:["Snow White","Armour Silver","Jet Grey","Quartz Black","Marine Blue"],
    variants:[{v:"1.5TD Premium", price:82800, reb:5000},{v:"1.5TD Sportline", price:86800, reb:5000}]},
   {id:"x50", img:"cars/x50.png", stock:"ready", name:"Proton X50", testdrive:true, rate:2.35,
    badge:{ms:"SUV · baru",en:"SUV · new"},
-   why:{"ms": ["SUV kompak, tinggi & senang parking di bandar", "Enjin turbo bertenaga tapi jimat", "Kamera 360° & bantuan pemandu, selamat untuk keluarga (Premium & Flagship)", "Data internet 2GB/bulan PERCUMA selama 5 tahun"], "en": ["Compact SUV: sits high and is easy to park in town", "Punchy turbo engine that's still efficient", "360° camera & driver assists keep the family safe (Premium & Flagship)", "FREE 2GB internet data a month for 5 years"]},
+   why:{"ms": ["SUV kompak, tinggi & senang parking di bandar", "Enjin turbo bertenaga tapi jimat", "Kamera 360° & bantuan pemandu, selamat untuk keluarga (Premium & Flagship)", "Pakej data internet PERCUMA selama 5 tahun"], "en": ["Compact SUV: sits high and is easy to park in town", "Punchy turbo engine that's still efficient", "360° camera & driver assists keep the family safe (Premium & Flagship)", "FREE internet data package for 5 years"]},
    who:{ms:"SUV kompak · keluarga muda",en:"Compact SUV · young families"},
    audience:{ms:"Orang muda, profesional bandar dan keluarga kecil atau muda (umur 20-an hingga 40-an) yang mahukan SUV kompak bergaya, penuh teknologi dan bertenaga.",
              en:"Young adults, urban professionals and small or young families (20s to 40s) who want a stylish, tech-packed compact SUV with punchy performance."},
    engine:"1.5TD turbo · 181PS / 290Nm · 7-speed DCT", url:"https://www.proton.com/models/all-new-x50",
-   perks:{ms:["Rebat tunai sehingga RM12,000","Rebat tambahan trade-in RM2,000","Waranti 5 tahun tanpa had jarak · data 2GB/bulan 5 tahun"],
-          en:["Cash rebate up to RM12,000","Extra trade-in rebate RM2,000","5-year unlimited-mileage warranty · 2GB data/month for 5 years"]},
+   perks:{ms:["Rebat tunai sehingga RM12,000", "Tint SunCool / Nano PERCUMA bernilai RM1,100", "Rebat tambahan trade-in RM2,000", "6x upah servis PERCUMA + pakej data internet 5 tahun", "Hadiah serahan: payung + baucar petrol RM40 (pembelian individu)"],
+          en:["Cash rebate up to RM12,000", "FREE SunCool / Nano tint worth RM1,100", "Extra trade-in rebate RM2,000", "6x FREE service labour + 5-year internet data package", "Delivery gift: umbrella + RM40 petrol voucher (individual purchase)"]},
    colours:["Snow White","Space Grey","Armour Silver","Quartz Black","Bayou Green"],
    variants:[
      {v:"1.5TD Executive", price:91800, reb:9000, spec:["1.5TD turbo engine · 7-speed DCT","17\" alloy wheels","LED headlamps & rear tail light bar","14.6\" screen · Apple CarPlay & Android Auto","8.88\" digital meter · auto air-con","Reverse camera · 6 airbags","Remote engine start · electric parking brake","Lane Change Assist, Rear Collision Warning, RCTA, Door Opening Warning"]},
@@ -431,8 +433,8 @@ const MODELS = [
    audience:{ms:"Pasangan dan keluarga 4–5 orang yang mahukan SUV saiz sederhana yang lebih luas dan selesa, untuk perjalanan jauh dan harian.",
              en:"Couples and families of four to five who want a roomier, more comfortable mid-size SUV for highway cruising and everyday family trips."},
    engine:"1.5TD turbo · 181PS / 290Nm · 7-speed DCT", url:"https://www.proton.com/models/x70", highlights:["19\" two-tone alloy wheels", "Front ventilated seats · power passenger seat with 'Boss' switch", "Dual-zone auto air-con with air purifier", "Power tailgate with hands-free open", "12.3\" screen · voice command · PROTON Link 2.0 app", "360° HD camera with 180° transparent view", "Full ADAS: AEB, adaptive cruise with Stop & Go, lane keeping", "6 airbags · TPMS · walk-away auto lock"],
-   perks:{ms:["Rebat tunai sehingga RM11,000","Rebat tambahan trade-in RM2,000"],
-          en:["Cash rebate up to RM11,000","Extra trade-in rebate RM2,000"]},
+   perks:{ms:["Rebat tunai sehingga RM11,000", "Tint SunCool / Nano PERCUMA bernilai RM1,100", "Rebat tambahan trade-in RM2,000", "6x upah servis PERCUMA + pakej data internet 5 tahun", "Hadiah serahan: payung + baucar petrol RM40 (pembelian individu)"],
+          en:["Cash rebate up to RM11,000", "FREE SunCool / Nano tint worth RM1,100", "Extra trade-in rebate RM2,000", "6x FREE service labour + 5-year internet data package", "Delivery gift: umbrella + RM40 petrol voucher (individual purchase)"]},
    colours:["Snow White","Armour Silver","Jet Grey","Marine Blue"],
    variants:[{v:"1.5TD Executive MC3", price:108800, reb:9000},{v:"1.5TD Premium MC3", price:121800, reb:11000}]},
   {id:"x90", img:"cars/x90.png", stock:"ready", name:"Proton X90", testdrive:true, rate:2.35,
@@ -442,8 +444,8 @@ const MODELS = [
    audience:{ms:"Keluarga besar atau tiga generasi yang perlukan SUV 6/7 tempat duduk: ruang, keselesaan penumpang dan perjalanan jauh.",
              en:"Larger or multi-generational families who need a 6/7-seater SUV built for space, passenger comfort and long-distance trips."},
    engine:"1.5TD turbo · 181PS / 290Nm · 7-speed DCT", url:"https://www.proton.com/models/x90", highlights:["3 rows: seats up to 7 adults (captain seats in 6-seater)", "Boot 257L, up to 2,050L with seats folded · roof rails (75kg)", "Nappa leather · 1st & 2nd row ventilated seats", "Independent rear air-con with 2nd & 3rd row vents", "12.3\" screen + 10.3\" digital meter · 7 USB ports", "360° HD camera with 180° transparent view · 6 parking sensors", "36 storage compartments · remote engine start", "6 airbags · TPMS · walk-away auto lock"],
-   perks:{ms:["Rebat tunai RM7,000","Rebat tambahan trade-in RM2,000"],
-          en:["Cash rebate RM7,000","Extra trade-in rebate RM2,000"]},
+   perks:{ms:["Rebat tunai RM7,000", "Tint SunCool / Nano PERCUMA bernilai RM1,100", "Rebat tambahan trade-in RM2,000", "6x upah servis PERCUMA + pakej data internet 5 tahun", "Hadiah serahan: payung + baucar petrol RM40 (pembelian individu)"],
+          en:["Cash rebate RM7,000", "FREE SunCool / Nano tint worth RM1,100", "Extra trade-in rebate RM2,000", "6x FREE service labour + 5-year internet data package", "Delivery gift: umbrella + RM40 petrol voucher (individual purchase)"]},
    colours:["Snow White","Armour Silver","Jet Grey","Quartz Black","Marine Blue"],
    variants:[{v:"1.5TD Lite", price:108800, reb:7000},{v:"1.5TD Prime", price:118800, reb:7000},{v:"1.5TD Prime X", price:124800, reb:7000}]},
 ];
@@ -514,14 +516,14 @@ const T = {
     hl_note:"Sorotan model (boleh berbeza ikut varian):", more_info:"Spesifikasi penuh di proton.com",
     who_h:"Sesuai untuk", pick_var:"Pilih varian", equip:"Kelengkapan utama", adds:v=>`Semua dari ${v}, tambah:`, colours:"Warna",
     calc_h:"Kira ansuran bulanan", dep_h:"Deposit", dep_own:"Jumlah sendiri", dep_own_l:"Deposit anda (RM)", tenure:"Tempoh pinjaman", yrs:n=>`${n} thn`,
-    est:"Anggaran ansuran", per_mo:"/bulan", after_reb:(r,m)=>`Jika rebat ${r} ditolak: ~${m}/bulan`,
+    est:"Anggaran ansuran", per_mo:"/bulan", after_reb_s:"selepas rebat", b_reb:"Rebat", b_net:"Harga selepas rebat",
     b_price:"Harga OTR (tanpa insurans)", b_dep:"Deposit", b_loan:"Jumlah pinjaman", b_rate:(r,e)=>`Kadar ${r.toFixed(2)}% flat setahun (≈${e.toFixed(2)}% EIR)`,
     ins:v=>`Insurans tahun pertama: anggaran ${v} (Sabah, tanpa NCD), dibayar berasingan.`,
     calc_fine:"<b>Penafian:</b> Ansuran bulanan di atas adalah anggaran sahaja. Jumlah sebenar, kadar faedah, deposit dan tempoh pinjaman tertakluk kepada kelulusan bank dan keadaan individu (pendapatan, rekod kredit, dll). SA anda akan beri sebut harga tepat.",
     disclaimer:"Penafian: Semua harga, rebat, promosi dan anggaran ansuran di laman ini adalah untuk rujukan sahaja dan boleh berubah tanpa notis. Ansuran bulanan tertakluk kepada kelulusan bank dan keadaan individu. Sila hubungi SA kami untuk sebut harga rasmi.",
     docs_h:"Dokumen untuk permohonan loan",
     docs:["Salinan IC & lesen memandu","Slip gaji 3 bulan terkini (gaji tetap) atau 6 bulan (gaji tidak tetap)","Penyata KWSP terkini, atau penyata bank 3 bulan (gaji tetap) / 6 bulan (tidak tetap)"],
-    m_var:"Varian", m_calc:"Anggaran ansuran", calc_line:(mo,y,dep)=>`${mo}/bulan (${y} thn, deposit ${dep})`,
+    m_var:"Varian", m_calc:"Anggaran ansuran", calc_line:(mo,y,dep)=>`${mo}/bulan selepas rebat (${y} thn, deposit ${dep})`,
     follow:"Ikuti kami",
     m_src:"Sumber",
     req:"Permintaan", m_model:"Model", m_offer:"Promosi dilihat", m_target:"Mahu tukar ke", m_name:"Nama", m_tel:"No. telefon",
@@ -569,14 +571,14 @@ const T = {
     hl_note:"Model highlights (may differ by variant):", more_info:"Full specs on proton.com",
     who_h:"Who it's for", pick_var:"Choose a variant", equip:"Key equipment", adds:v=>`Everything in ${v}, plus:`, colours:"Colours",
     calc_h:"Monthly instalment calculator", dep_h:"Deposit", dep_own:"Own amount", dep_own_l:"Your deposit (RM)", tenure:"Loan period", yrs:n=>`${n} yrs`,
-    est:"Estimated instalment", per_mo:"/month", after_reb:(r,m)=>`With the ${r} rebate taken off: ~${m}/month`,
+    est:"Estimated instalment", per_mo:"/month", after_reb_s:"after rebate", b_reb:"Rebate", b_net:"Price after rebate",
     b_price:"OTR price (without insurance)", b_dep:"Deposit", b_loan:"Loan amount", b_rate:(r,e)=>`Rate ${r.toFixed(2)}% flat a year (≈${e.toFixed(2)}% EIR)`,
     ins:v=>`First-year insurance: about ${v} (Sabah, no NCD), paid separately.`,
     calc_fine:"<b>Disclaimer:</b> The monthly instalment above is an estimate only. The actual amount, interest rate, deposit and loan period are subject to bank approval and your individual situation (income, credit record, etc.). Your SA will give you the exact quote.",
     disclaimer:"Disclaimer: All prices, rebates, promotions and instalment estimates on this page are for reference only and may change without notice. Monthly instalments are subject to bank approval and individual circumstances. Please contact our SA for an official quotation.",
     docs_h:"Documents for a loan application",
     docs:["Copy of IC & driving licence","Latest 3 months' payslips (fixed income) or 6 months (variable income)","Latest EPF statement, or 3 months' (fixed) / 6 months' (variable) bank statements"],
-    m_var:"Variant", m_calc:"Estimated instalment", calc_line:(mo,y,dep)=>`${mo}/month (${y} yrs, deposit ${dep})`,
+    m_var:"Variant", m_calc:"Estimated instalment", calc_line:(mo,y,dep)=>`${mo}/month after rebate (${y} yrs, deposit ${dep})`,
     follow:"Follow us",
     m_src:"Source",
     req:"Request", m_model:"Model", m_offer:"Promo seen", m_target:"Upgrading to", m_name:"Name", m_tel:"Phone",
@@ -714,12 +716,13 @@ function renderPromo(){
 }
 const curQuote = () => quote(model(), S.vi, {y:S.y, dep:S.dep, own:+S.own||0});
 function renderCalc(){
-  const q = curQuote(), f = q.full;
+  const q = curQuote(), f = q.reb;
   $("#calcRes").innerHTML = `
-    <div class="big"><small>${t("est")}</small><b>${rm(f.mo)}<span>${t("per_mo")}</span></b><span>${q.v.v} · ${t("yrs")(q.y)}</span></div>
-    <p class="afterreb">${t("after_reb")(rm(q.v.reb), rm(q.reb.mo))}</p>
+    <div class="big"><small>${t("est")}</small><b>${rm(f.mo)}<span>${t("per_mo")}</span></b><span>${q.v.v} · ${t("yrs")(q.y)} · ${t("after_reb_s")}</span></div>
     <div class="brk">
-      <div><span>${t("b_price")}</span><span>${rm(f.price)}</span></div>
+      <div><span>${t("b_price")}</span><span>${rm(q.full.price)}</span></div>
+      <div class="rebrow"><span>${t("b_reb")}</span><span>-${rm(q.v.reb)}</span></div>
+      <div class="net"><span>${t("b_net")}</span><span>${rm(f.price)}</span></div>
       <div><span>${t("b_dep")}</span><span>${rm(f.dep)}</span></div>
       <div><span>${t("b_loan")}</span><span>${rm(f.loan)}</span></div>
       <div><span>${t("b_rate")(q.rate, q.eir)}</span><span></span></div>
@@ -769,7 +772,7 @@ function points(){
   if(S.intent==="promo" && m){
     const q = curQuote();
     P.push([t("m_var"), q.v.v]);
-    P.push([t("m_calc"), t("calc_line")(rm(q.full.mo), q.y, rm(q.full.dep))]);
+    P.push([t("m_calc"), t("calc_line")(rm(q.reb.mo), q.y, rm(q.reb.dep))]);
     P.push([t("m_offer"), m.perks[LANG].slice(0,2).join(" + ")]);
   }
   if(S.name) P.unshift([t("m_name"), S.name]);
