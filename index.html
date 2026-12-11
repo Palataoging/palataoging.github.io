@@ -193,6 +193,20 @@
   .disc{margin:10px 0 8px;padding:10px 12px;border-radius:10px;background:#FFF1F6;border:1px solid #F7B8D2;font-size:12px;line-height:1.45;color:#6B2A45}
   .foot-disc{margin-top:8px;font-size:11px;line-height:1.45;opacity:.85}
   .more{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:var(--peri-d)}
+  .why{list-style:none;display:grid;gap:8px;font-size:14.5px;font-weight:600}
+  .why li{padding-left:26px;position:relative;line-height:1.35}
+  .why li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}
+  .fomo{padding:9px 18px;font-size:13px;font-weight:900;background:#E8F9E0;color:#2D7A12}
+  .fomo.last{background:#D92D20;color:#fff;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{filter:brightness(1.18)}}
+  .cd{padding:7px 18px;font-size:12.5px;font-weight:800;background:#FFF3C4;color:#7A5600}
+  .lasttag{display:inline-block;margin-top:3px;font-size:11px;font-weight:900;color:#fff;background:#D92D20;border-radius:6px;padding:2px 7px}
+  .vbtn .lasttag{display:table;margin-top:4px}
+  .stock{font-size:12px;font-weight:800;color:#2D7A12}
+  .hot{margin-bottom:14px;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,#EE3D8C,#FF8A1F);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(238,61,140,.25)}
+  .hot b{display:block;font-size:15px;font-weight:900}
+  .hot span{display:block;font-size:13px;margin-top:3px;font-weight:600}
+  .hot .cdl{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.22);font-weight:800;font-size:12px}
 </style>
 </head>
 <body>
@@ -221,6 +235,7 @@
   <main>
     <!-- STEP 1: what do you want -->
     <section class="step active" data-step="start">
+      <div class="hot" id="hotBanner"></div>
       <h1 data-t="h_start"></h1>
       <p class="sub" data-t="s_start"></p>
       <div class="grid">
@@ -345,6 +360,7 @@ const MODELS = [
   // spec = equipment for the first variant, then what each next variant adds.
   {id:"saga", name:"Proton Saga", testdrive:true, rate:3.00, month:{ms:"Nov 2026",en:"Nov 2026"},
    badge:{ms:"Serba baharu",en:"All-new"},
+   why:{"ms": ["Ansuran rendah, sesuai untuk kereta pertama", "Jimat minyak & kos servis murah", "Selamat: 6 beg udara & brek kecemasan automatik (Premium)", "Skrin besar dengan Apple CarPlay & Android Auto (Executive & Premium)"], "en": ["Low monthly payments, ideal as a first car", "Saves fuel, cheap to service", "Safe: 6 airbags & automatic emergency braking (Premium)", "Big screen with Apple CarPlay & Android Auto (Executive & Premium)"]},
    who:{ms:"Kereta pertama · first jobber",en:"First car · first jobbers"},
    audience:{ms:"Pemilik kereta pertama, first jobber dan sesiapa yang mahukan kereta permulaan yang mampu milik dan mudah dijaga.",
              en:"First-time car owners, first jobbers and anyone who wants an affordable, easy-to-own entry-level car."},
@@ -358,6 +374,7 @@ const MODELS = [
      {v:"1.5 i-GT Premium CVT", price:51990, reb:2000, spec:["CVT gearbox","15\" dual-tone alloy wheels","Full LED rear tail light bar","Dual-tone leatherette seats & steering","6 airbags","ADAS: AEB, FCW, LDW, auto high beam, RCW, DOW, RCTA, LCA"]}]},
   {id:"s70mc2", name:"Proton S70 MC2", testdrive:true, rate:2.35,
    badge:{ms:"Model 2026 · baru",en:"2026 model · new"},
+   why:{"ms": ["Kabin luas & selesa, lebih besar dari sedan biasa", "Pemanduan lancar & jimat minyak", "Kamera undur & amaran titik buta, senang parking dan tukar lorong", "6x upah servis PERCUMA, kos penjagaan rendah"], "en": ["Roomy, comfortable cabin, bigger than a typical sedan", "Smooth to drive and easy on fuel", "Reverse camera & blind-spot warning for easy parking and lane changes", "6x FREE service labour keeps running costs low"]},
    who:{ms:"Naik taraf sedan · profesional muda",en:"Sedan upgrade · young professionals"},
    audience:{ms:"Profesional muda, pasangan dan pemandu sedan yang mahu naik taraf: kabin lebih luas, teknologi moden dan rasa lebih sporty & premium, tanpa perlu ke harga SUV.",
              en:"Young professionals, couples and sedan drivers upgrading for more cabin space, modern tech and a sportier, more refined feel, without paying SUV prices."},
@@ -367,7 +384,8 @@ const MODELS = [
    colours:["Snow White","Space Grey","Armour Silver","Marine Blue","Quartz Black"],
    variants:[{v:"1.5 i-GT Lite CVT", price:61800, reb:3000},{v:"1.5 i-GT Prime CVT", price:64800, reb:3000}]},
   {id:"s70mc1", name:"Proton S70 MC1", testdrive:true, rate:2.35,
-   badge:{ms:"Stok terhad",en:"Limited stock"},
+   badge:{ms:"Stok terhad",en:"Limited stock"}, lastUnit:true,
+   why:{"ms": ["Enjin turbo, laju & yakin bila memotong", "Sunroof & skrin besar, rasa premium", "Brek kecemasan automatik & cruise control pintar, kurang penat dalam jem", "Rebat RM9,000, jimat paling banyak untuk S70"], "en": ["Turbo engine, quick and confident when overtaking", "Sunroof & big screen for a premium feel", "Auto emergency braking & smart cruise control, less tiring in traffic", "RM9,000 rebate, the biggest saving on an S70"]},
    who:{ms:"Sedan turbo · rebat besar",en:"Turbo sedan · big rebate"},
    audience:{ms:"Profesional muda, pasangan dan pemandu sedan yang mahu naik taraf ke sedan turbo yang luas dan moden, dengan rebat besar selagi stok ada.",
              en:"Young professionals, couples and upgrading sedan drivers who want a roomy, modern turbo sedan, with a big rebate while stocks last."},
@@ -375,9 +393,10 @@ const MODELS = [
    perks:{ms:["Rebat tunai RM9,000","Rebat tambahan trade-in sehingga RM1,000","Selagi stok masih ada"],
           en:["Cash rebate RM9,000","Extra trade-in rebate up to RM1,000","While stocks last"]},
    colours:["Snow White","Space Grey","Armour Silver","Marine Blue","Quartz Black"],
-   variants:[{v:"1.5TD Premium", price:81800, reb:9000, sold:true},{v:"1.5TD Flagship", price:91800, reb:9000, sold:true},{v:"1.5TD Flagship X", price:96800, reb:9000}]},
+   variants:[{v:"1.5TD Premium", price:81800, reb:9000, sold:true},{v:"1.5TD Flagship", price:91800, reb:9000, sold:true},{v:"1.5TD Flagship X", price:96800, reb:9000, last:"Marine Blue"}]},
   {id:"s70rs", name:"Proton S70 RS", testdrive:false, rate:2.35,
    badge:{ms:"Early bird",en:"Early bird"},
+   why:{"ms": ["Rupa paling sporty, nampak lain dari yang lain", "Enjin turbo yang bertenaga", "Kamera 540°, parking jadi sangat mudah", "Rebat Early Bird RM5,000 untuk pembeli awal"], "en": ["The sportiest look, stands out on the road", "Powerful turbo engine", "540° camera makes parking really easy", "RM5,000 Early Bird rebate for early buyers"]},
    who:{ms:"Sedan paling sporty",en:"The sportiest sedan"},
    audience:{ms:"Profesional muda dan pemandu sedan yang mahu ruang dan teknologi S70 dengan gaya paling sporty.",
              en:"Young professionals and upgrading sedan drivers who want the S70's space and tech with the sportiest styling."},
@@ -388,6 +407,7 @@ const MODELS = [
    variants:[{v:"1.5TD Premium", price:82800, reb:5000},{v:"1.5TD Sportline", price:86800, reb:5000}]},
   {id:"x50", name:"Proton X50", testdrive:true, rate:2.35,
    badge:{ms:"SUV · baru",en:"SUV · new"},
+   why:{"ms": ["SUV kompak, tinggi & senang parking di bandar", "Enjin turbo bertenaga tapi jimat", "Kamera 360° & bantuan pemandu, selamat untuk keluarga (Premium & Flagship)", "Data internet 2GB/bulan PERCUMA selama 5 tahun"], "en": ["Compact SUV: sits high and is easy to park in town", "Punchy turbo engine that's still efficient", "360° camera & driver assists keep the family safe (Premium & Flagship)", "FREE 2GB internet data a month for 5 years"]},
    who:{ms:"SUV kompak · keluarga muda",en:"Compact SUV · young families"},
    audience:{ms:"Orang muda, profesional bandar dan keluarga kecil atau muda (umur 20-an hingga 40-an) yang mahukan SUV kompak bergaya, penuh teknologi dan bertenaga.",
              en:"Young adults, urban professionals and small or young families (20s to 40s) who want a stylish, tech-packed compact SUV with punchy performance."},
@@ -401,6 +421,7 @@ const MODELS = [
      {v:"1.5TD Flagship", price:115300, reb:12000, spec:["Panoramic sunroof","Dual-tone exterior & interior","Sporty spoiler"]}]},
   {id:"x70", name:"Proton X70", testdrive:true, rate:2.35,
    badge:{ms:"SUV",en:"SUV"},
+   why:{"ms": ["Ruang luas & selesa untuk keluarga 4–5 orang", "Selesa untuk balik kampung & perjalanan jauh", "Pintu but automatik, senang masukkan barang", "Kamera 360° & bantuan pemandu penuh, lebih tenang di jalan raya"], "en": ["Plenty of room for a family of 4–5", "Comfortable for balik kampung and long trips", "Power tailgate makes loading easy", "360° camera & full driver assists for peace of mind"]},
    who:{ms:"SUV keluarga 4–5 orang",en:"Family SUV for 4–5"},
    audience:{ms:"Pasangan dan keluarga 4–5 orang yang mahukan SUV saiz sederhana yang lebih luas dan selesa, untuk perjalanan jauh dan harian.",
              en:"Couples and families of four to five who want a roomier, more comfortable mid-size SUV for highway cruising and everyday family trips."},
@@ -411,6 +432,7 @@ const MODELS = [
    variants:[{v:"1.5TD Executive MC3", price:108800, reb:9000},{v:"1.5TD Premium MC3", price:121800, reb:11000}]},
   {id:"x90", name:"Proton X90", testdrive:true, rate:2.35,
    badge:{ms:"SUV 6/7 tempat duduk",en:"6/7-seater SUV"},
+   why:{"ms": ["7 tempat duduk, muat seluruh keluarga dalam satu kereta", "Aircond untuk baris 2 & 3, semua penumpang sejuk", "But besar bila kerusi dilipat, muat barang percutian", "Selesa untuk perjalanan jauh bersama datuk nenek & anak-anak"], "en": ["7 seats, the whole family fits in one car", "Air-con vents for rows 2 & 3, everyone stays cool", "Big boot when the seats fold, room for holiday luggage", "Comfortable on long trips with grandparents and kids"]},
    who:{ms:"Keluarga besar · 6/7 tempat duduk",en:"Big families · 6/7 seats"},
    audience:{ms:"Keluarga besar atau tiga generasi yang perlukan SUV 6/7 tempat duduk: ruang, keselesaan penumpang dan perjalanan jauh.",
              en:"Larger or multi-generational families who need a 6/7-seater SUV built for space, passenger comfort and long-distance trips."},
@@ -423,6 +445,14 @@ const MODELS = [
 const COLOUR_HEX = {"Snow White":"#F4F4F1","Armour Silver":"#BFC3C7","Space Grey":"#6A6E73","Quartz Black":"#1B1C1F",
   "Bayou Green":"#4E5A44","Ruby Red":"#9A1C23","Marine Blue":"#1E3D6D","Jet Grey":"#3D4146"};
 
+
+/* ---- FOMO: promo countdown + start banner ---- */
+const PROMO_END = new Date("2026-12-31T23:59:59+08:00");   // update with the monthly pricelist
+function cdText(){ const ms = PROMO_END - Date.now(); if(ms<=0) return "";
+  const d = Math.floor(ms/864e5), hr = Math.floor(ms%864e5/36e5); return t("cd")(d, hr); }
+function renderHot(){ const el=$("#hotBanner"); if(!el) return; const c=cdText();
+  el.innerHTML = `<b>🔥 ${t("hot_h")}</b><span>${t("hot_last")}</span>${c?`<span class="cdl">⏳ ${c}</span>`:""}`;
+  el.onclick = () => { S.intent="promo"; flow=FLOWS.promo; S.model="s70mc1"; S.vi=2; idx=2; show(); }; }
 /* ---- Monthly instalment, same rules as the TopSales calculator ---- */
 const rm = n => "RM" + Math.round(n).toLocaleString("en-MY");
 const monthly = (loan, r, y) => loan > 0 ? Math.ceil(loan * (1 + r/100*y) / (12*y)) : 0;
@@ -470,6 +500,10 @@ const T = {
     sa_role:"Sales Advisor · Proton Melinau Auto Inanam", years:n=>`${n} tahun pengalaman`,
     next:"Seterusnya →", interested:"Saya berminat →", pick_sa:"Pilih SA dahulu",
     lbl:{promo:"Promosi bulan ini",testdrive:"Pandu uji",service:"Temujanji servis",tradein:"Nilai trade-in",other:"Soalan lain"},
+    why_h:n=>`Kenapa ${n}?`, ready:"STOK SEDIA ADA · boleh pandu pulang bulan ini", ready_short:"Stok sedia ada",
+    last_unit:"UNIT TERAKHIR! Hanya tinggal 1 unit Flagship X (Marine Blue)", last_tag:c=>`Unit terakhir · ${c}`, last_short:"1 unit terakhir!",
+    cd:(d,h)=>`Promosi Disember tamat dalam ${d} hari ${h} jam`,
+    hot_h:"Stok sedia ada bulan ini!", hot_last:"Unit terakhir: Proton S70 Flagship X Marine Blue. Tekan untuk lihat →",
     hl_note:"Sorotan model (boleh berbeza ikut varian):", more_info:"Spesifikasi penuh di proton.com",
     who_h:"Sesuai untuk", pick_var:"Pilih varian", equip:"Kelengkapan utama", adds:v=>`Semua dari ${v}, tambah:`, colours:"Warna",
     calc_h:"Kira ansuran bulanan", dep_h:"Deposit", dep_own:"Jumlah sendiri", dep_own_l:"Deposit anda (RM)", tenure:"Tempoh pinjaman", yrs:n=>`${n} thn`,
@@ -519,6 +553,10 @@ const T = {
     sa_role:"Sales Advisor · Proton Melinau Auto Inanam", years:n=>`${n} years' experience`,
     next:"Next →", interested:"I'm interested →", pick_sa:"Choose an SA first",
     lbl:{promo:"Monthly promotion",testdrive:"Test drive",service:"Service appointment",tradein:"Trade-in valuation",other:"Other question"},
+    why_h:n=>`Why the ${n}?`, ready:"READY STOCK · drive home this month", ready_short:"Ready stock",
+    last_unit:"LAST UNIT! Only 1 Flagship X left (Marine Blue)", last_tag:c=>`Last unit · ${c}`, last_short:"Last unit!",
+    cd:(d,h)=>`December promo ends in ${d} days ${h} hrs`,
+    hot_h:"Ready stock this month!", hot_last:"Last unit: Proton S70 Flagship X Marine Blue. Tap to see →",
     hl_note:"Model highlights (may differ by variant):", more_info:"Full specs on proton.com",
     who_h:"Who it's for", pick_var:"Choose a variant", equip:"Key equipment", adds:v=>`Everything in ${v}, plus:`, colours:"Colours",
     calc_h:"Monthly instalment calculator", dep_h:"Deposit", dep_own:"Own amount", dep_own_l:"Your deposit (RM)", tenure:"Loan period", yrs:n=>`${n} yrs`,
@@ -573,6 +611,7 @@ function setLang(l){
   document.documentElement.lang = l;
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===l));
   document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML = t(e.dataset.t));
+  renderHot();
   $("#name").placeholder = l==="ms" ? "cth. Ahmad" : "e.g. Ahmad";
   $("#car").innerHTML = `<option value="">${t("pick_car")}</option>` +
     [...SERVICE_CARS, t("other_car")].map(c=>`<option${S.car===c?" selected":""}>${c}</option>`).join("");
@@ -609,7 +648,7 @@ function renderModels(){
   const list = MODELS.filter(m => !td || m.testdrive);
   $("#modelGrid").innerHTML = list.map(m=>`
     <button class="tile${S.model===m.id?" sel":""}" data-m="${m.id}">
-      <span class="t">${m.name}</span><span class="who-s">${m.who[LANG]}</span><span class="d">${m.badge[LANG]}</span>
+      <span class="t">${m.name}</span><span class="who-s">${m.who[LANG]}</span>${m.lastUnit?`<span class="lasttag">🔥 ${t("last_short")}</span>`:`<span class="stock">✅ ${t("ready_short")}</span>`}
     </button>`).join("");
   $("#modelGrid").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{
     if(S.model!==b.dataset.m){ S.model=b.dataset.m; S.vi=Math.max(0, model().variants.findIndex(v=>!v.sold)); }
@@ -631,16 +670,19 @@ function renderPromo(){
   $("#promoCard").innerHTML = `
     <div class="promo">
       <div class="top"><p>${t("promo_of")} ${month} · ${t("fiesta")}</p><h2>${m.name}</h2></div>
+      ${m.lastUnit ? `<div class="fomo last">🔥 ${t("last_unit")}</div>` : `<div class="fomo">✅ ${t("ready")}</div>`}
+      ${cdText() ? `<div class="cd">⏳ ${cdText()}</div>` : ""}
       <div class="who"><b>${t("who_h")}</b>${m.audience[LANG]}</div>
       <div class="perks">${m.perks[LANG].map(p=>`<div class="perk">${p}</div>`).join("")}</div>
       <div class="sec"><h3>${t("pick_var")}</h3><div class="vlist">
         ${m.variants.map((x,i)=>`<button class="vbtn${i===S.vi?" sel":""}" data-vi="${i}"${x.sold?" disabled":""}>
-          <span><b>${x.v}</b>${x.sold?`<span class="soldtag">${t("sold")}</span>`:`<small>${t("th_reb")} -${rm(x.reb)}</small>`}</span>
+          <span><b>${x.v}</b>${x.sold?`<span class="soldtag">${t("sold")}</span>`:`<small>${t("th_reb")} -${rm(x.reb)}</small>`}${x.last?`<span class="lasttag">🔥 ${t("last_tag")(x.last)}</span>`:""}</span>
           <span class="p">${rm(x.price)}</span></button>`).join("")}
       </div></div>
-      <div class="sec"><h3>${t("equip")}</h3><p class="eng">⚙︎ ${m.engine}</p>${specHtml}
-        <a class="more" href="${m.url}" target="_blank" rel="noopener">${t("more_info")} ↗</a>
-        <div class="chips">${m.colours.map(c=>`<span class="chip"><i style="background:${COLOUR_HEX[c]||"#ccc"}"></i>${c}</span>`).join("")}</div></div>
+      <div class="sec"><h3>${t("why_h")(m.name)}</h3>
+        <ul class="why">${m.why[LANG].map(s=>`<li>${s}</li>`).join("")}</ul>
+        <div class="chips">${(m.lastUnit?["Marine Blue"]:m.colours).map(c=>`<span class="chip"><i style="background:${COLOUR_HEX[c]||"#ccc"}"></i>${c}</span>`).join("")}</div>
+        <a class="more" href="${m.url}" target="_blank" rel="noopener">${t("more_info")} ↗</a></div>
       <div class="calc"><h3>${t("calc_h")}</h3>
         <label>${t("dep_h")}</label>
         <div class="seg" id="segDep"><button data-dep="10" class="${S.dep==="10"?"on":""}">10%</button><button data-dep="own" class="${S.dep==="own"?"on":""}">${t("dep_own")}</button></div>
