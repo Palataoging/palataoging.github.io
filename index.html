@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palatao.Ging · Proton Melinau Auto Inanam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Palatao.Ging logo colours */
+    --peri:#7487BF; --peri-d:#5468B0; --peri-l:#B2C5E6; --peri-xl:#EEF1FA;
+    --pink:#EE3D8C; --blue:#2C9BF0; --yellow:#FFD62E; --purple:#8A3AF0; --green:#5CCB3C; --orange:#FF8A1F;
+    --ink:#1E2235; --muted:#6B7085; --line:#E3E6F0; --bg:#F6F7FC; --card:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+  .mont{font-family:Montserrat,"Avenir Next",sans-serif}
+
+  /* header: dealer strip + logo, like the team's video header */
+  header{background:#fff;padding:16px 16px 14px;border-bottom:1px solid var(--line)}
+  .hdr-top{display:flex;align-items:center;gap:6px}
+  .strip{flex:1;position:relative;background:var(--peri);border-radius:18px;padding:12px 14px 12px 34px;
+         box-shadow:0 5px 0 var(--peri-d);color:#fff}
+  .strip::before{content:"";position:absolute;left:10px;top:-6px;width:18px;height:18px;border-radius:5px;background:var(--peri-l)}
+  .strip small{display:block;font:800 10px/1 Montserrat,"Avenir Next",sans-serif;letter-spacing:1.5px;opacity:.85;margin-bottom:4px}
+  .strip b{display:block;font:900 14px/1.15 Montserrat,"Avenir Next",sans-serif;letter-spacing:.3px;text-transform:uppercase;
+           text-shadow:0 2px 0 rgba(40,50,100,.35)}
+  .strip span{display:block;font:800 11px/1.2 Montserrat,"Avenir Next",sans-serif;text-transform:uppercase;letter-spacing:.4px}
+  .logo{flex:none;width:92px;height:92px;margin:-6px -6px -6px 0;filter:drop-shadow(0 3px 6px rgba(30,34,53,.18))}
+  .team{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+  .wordmark{font:900 22px/1 Montserrat,"Avenir Next",sans-serif;letter-spacing:-.3px}
+  .wordmark i{font-style:normal}
+  .wordmark i:nth-child(6n+1){color:var(--pink)} .wordmark i:nth-child(6n+2){color:var(--blue)}
+  .wordmark i:nth-child(6n+3){color:#E9B800} .wordmark i:nth-child(6n+4){color:var(--purple)}
+  .wordmark i:nth-child(6n+5){color:var(--green)} .wordmark i:nth-child(6n){color:var(--orange)}
+  .official{font:800 10.5px/1.25 Montserrat,"Avenir Next",sans-serif;text-align:right;color:var(--peri-d);text-transform:uppercase;letter-spacing:.3px}
+  .official b{display:block;color:var(--ink);font-size:12px}
+  .progress{display:flex;gap:6px;margin-top:12px}
+  .progress i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:.3s}
+  .progress i.on:nth-child(1){background:var(--pink)} .progress i.on:nth-child(2){background:var(--blue)}
+  .progress i.on:nth-child(3){background:var(--yellow)} .progress i.on:nth-child(4){background:var(--green)}
+
+  main{flex:1;padding:20px 18px 110px}
+  .step{display:none;animation:in .25s ease}
+  .step.active{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  h1{font-family:Montserrat,"Avenir Next",sans-serif;font-weight:900;font-size:26px;
+     line-height:1.1;text-transform:uppercase;color:var(--ink)}
+  h1 em{font-style:normal;color:var(--peri-d)}
+  .sub{color:var(--muted);font-size:14px;margin:6px 0 18px}
+
+  /* option tiles */
+  .grid{display:grid;gap:10px}
+  .tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);
+        border:2px solid transparent;border-radius:18px;padding:15px;font:inherit;color:inherit;cursor:pointer;
+        box-shadow:0 1px 2px rgba(30,34,53,.06),0 4px 14px rgba(30,34,53,.06);transition:.15s}
+  .tile:active{transform:scale(.98)}
+  .tile.sel{border-color:var(--purple);background:#F5EFFF}
+  .ico{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:22px;color:#fff;
+       box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+  .c-pink{background:var(--pink)} .c-blue{background:var(--blue)} .c-yellow{background:var(--yellow)}
+  .c-purple{background:var(--purple)} .c-green{background:var(--green)} .c-orange{background:var(--orange)}
+  .tile .t,.tile .d{display:block}
+  .tile .t{font-weight:800;font-size:16px}
+  .tile .d{font-size:13px;color:var(--muted);margin-top:2px}
+  .tile .arrow{margin-left:auto;color:#A6AAC0;font-size:22px}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;
+         background:var(--yellow);color:var(--ink);padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+
+  .models{grid-template-columns:1fr 1fr}
+  .models .tile{flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-top:5px solid var(--peri)}
+  .models .tile:nth-child(6n+1){border-top-color:var(--pink)} .models .tile:nth-child(6n+2){border-top-color:var(--blue)}
+  .models .tile:nth-child(6n+3){border-top-color:var(--yellow)} .models .tile:nth-child(6n+4){border-top-color:var(--purple)}
+  .models .tile:nth-child(6n+5){border-top-color:var(--green)} .models .tile:nth-child(6n){border-top-color:var(--orange)}
+  .models .tile.sel{border-color:var(--purple)}
+  .models .tile .t{font-size:15px}
+
+  /* promo card */
+  .promo{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(30,34,53,.08);margin-bottom:14px}
+  .promo .top{background:linear-gradient(135deg,var(--peri),var(--purple));color:#fff;padding:18px}
+  .promo .top h2{font-family:Montserrat,"Avenir Next",sans-serif;font-weight:900;font-size:24px;text-transform:uppercase}
+  .promo .top p{font-size:12px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:1px}
+  .perks{padding:14px 18px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+  .perk{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600}
+  .perk::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:var(--yellow);color:var(--ink);
+        font-weight:900;font-size:12px;display:grid;place-items:center}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td{padding:10px 10px;border-bottom:1px solid var(--line)}
+  td{vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{padding-left:18px} td:last-child{padding-right:18px}
+  .was{display:block;font-weight:400;color:var(--muted);text-decoration:line-through;font-size:12px}
+  .fine{font-size:11px;color:var(--muted);padding:10px 18px 14px}
+  .placeholder{background:#FFF6D1;color:#7A5B00;font-size:12px;padding:8px 18px}
+
+  /* forms */
+  label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px;color:var(--ink)}
+  input,select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--peri)}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .slot{font:inherit;font-size:14px;font-weight:700;padding:11px 0;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .slot.sel{border-color:var(--peri-d);background:var(--peri-d);color:#fff}
+  .err{color:#D92D20;font-size:13px;margin-top:10px;display:none}
+  .privacy{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.45}
+
+  /* SA cards */
+  .sa{display:flex;align-items:center;gap:14px}
+  .avatar{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:900 21px Montserrat,"Avenir Next",sans-serif;
+          color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px var(--yellow)}
+  .exp{font-size:12px;font-weight:800;color:var(--peri-d);margin-top:3px}
+
+  .summary{background:#fff;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--muted);margin-bottom:16px;border-left:5px solid var(--yellow)}
+  .summary b{color:var(--ink)}
+
+  /* bottom bar */
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+       background:linear-gradient(to top,var(--bg) 70%,transparent)}
+  .bar .in{max-width:444px;margin:0 auto;display:flex;gap:10px}
+  .btn{flex:1;font:inherit;font-weight:800;font-size:16px;padding:15px;border-radius:16px;border:0;cursor:pointer}
+  .btn.back{flex:none;width:56px;background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  .btn.go{background:var(--peri-d);color:#fff;box-shadow:0 4px 0 #3F5096}
+  .btn.wa{background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 #1A9E4B}
+  .btn:disabled{opacity:.45}
+  .hidden{display:none!important}
+
+  footer{text-align:center;font-size:11px;color:var(--muted);padding:0 20px 100px;line-height:1.5}
+  footer b{color:var(--ink)}
+  .social{padding:0 18px 18px;display:grid;gap:8px}
+  .social h3{font:900 13px Montserrat,"Avenir Next",sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--peri-d);text-align:center;margin-bottom:2px}
+  .soc{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:#fff;text-decoration:none;color:var(--ink);
+       box-shadow:0 1px 2px rgba(30,34,53,.06)}
+  .soc svg{flex:none;width:34px;height:34px;padding:8px;border-radius:10px;color:#fff}
+  .soc.tt svg{background:#111}
+  .soc.fb svg{background:#1877F2}
+  .soc b{display:block;font-size:14px}
+  .soc small{display:block;font-size:11.5px;color:var(--muted)}
+  tr.th td{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding-top:12px;padding-bottom:6px}
+  td:nth-child(2){text-align:right;white-space:nowrap;font-weight:800}
+  td.reb{color:var(--pink);font-weight:900;white-space:nowrap;text-align:right;padding-left:4px}
+  tr.th td:nth-child(n+2){text-align:right}
+  .mo{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:2px}
+  tr.sold td{opacity:.45}
+  .soldtag{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;color:#fff;background:#D92D20;border-radius:4px;padding:1px 5px;vertical-align:1px}
+  .hdr-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .hdr-row .progress{flex:1;margin-top:0}
+  .lang{flex:none;display:flex;background:var(--peri-xl);border-radius:999px;padding:3px}
+  .lang button{font:800 12px Montserrat,"Avenir Next",sans-serif;border:0;background:none;color:var(--peri-d);padding:6px 11px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:var(--peri-d);color:#fff}
+  .avatar.c-yellow{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hdr-top">
+      <div class="strip">
+        <small>PROTON · 4S CENTRE</small>
+        <b>Melinau Auto Sdn Bhd</b>
+        <span>Inanam, Kota Kinabalu</span>
+      </div>
+      <img class="logo" src="pg_logo.png" alt="Palatao.Ging">
+    </div>
+    <div class="team">
+      <div class="wordmark"><i>P</i><i>a</i><i>l</i><i>a</i><i>t</i><i>a</i><i>o</i><i>.</i><i>G</i><i>i</i><i>n</i><i>g</i></div>
+      <div class="official"><span data-t="official"></span><b>Proton Melinau Auto Inanam</b></div>
+    </div>
+    <div class="hdr-row">
+      <div class="progress" id="progress"><i></i><i></i><i></i><i></i></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="ms">BM</button><button data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- STEP 1: what do you want -->
+    <section class="step active" data-step="start">
+      <h1 data-t="h_start"></h1>
+      <p class="sub" data-t="s_start"></p>
+      <div class="grid">
+        <button class="tile" data-intent="promo">
+          <span class="ico c-pink">🔥</span>
+          <span><span class="t"><span data-t="i_promo"></span> <span class="badge" data-t="badge"></span></span><span class="d" data-t="d_promo"></span></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="tile" data-intent="testdrive">
+          <span class="ico c-blue">🚗</span>
+          <span><span class="t" data-t="i_testdrive"></span><span class="d" data-t="d_testdrive"></span></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="tile" data-intent="service">
+          <span class="ico c-green">🔧</span>
+          <span><span class="t" data-t="i_service"></span><span class="d" data-t="d_service"></span></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="tile" data-intent="tradein">
+          <span class="ico c-orange">🔄</span>
+          <span><span class="t" data-t="i_tradein"></span><span class="d" data-t="d_tradein"></span></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="tile" data-intent="other">
+          <span class="ico c-purple">💬</span>
+          <span><span class="t" data-t="i_other"></span><span class="d" data-t="d_other"></span></span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: model -->
+    <section class="step" data-step="model">
+      <h1 id="modelTitle"></h1>
+      <p class="sub" data-t="s_model"></p>
+      <div class="grid models" id="modelGrid"></div>
+    </section>
+
+    <!-- STEP 3a: promo detail -->
+    <section class="step" data-step="promo">
+      <div id="promoCard"></div>
+    </section>
+
+    <!-- STEP 3b: date/time -->
+    <section class="step" data-step="when">
+      <h1 data-t="h_when"></h1>
+      <p class="sub" id="whenSub"></p>
+      <label for="date" data-t="l_date"></label>
+      <input type="date" id="date">
+      <label data-t="l_time"></label>
+      <div class="slots" id="slots"></div>
+      <p class="err" id="whenErr" data-t="e_when"></p>
+    </section>
+
+    <!-- STEP 3c: service details -->
+    <section class="step" data-step="details">
+      <h1 data-t="h_details"></h1>
+      <p class="sub" data-t="s_details"></p>
+      <label for="car" data-t="l_car"></label>
+      <select id="car"></select>
+      <label for="plate" data-t="l_plate"></label>
+      <input id="plate" placeholder="SAB 1234 A" style="text-transform:uppercase">
+      <p class="err" id="detErr" data-t="e_details"></p>
+    </section>
+
+    <!-- STEP 3d: contact (every flow) -->
+    <section class="step" data-step="contact">
+      <h1 data-t="h_contact"></h1>
+      <p class="sub" data-t="s_contact"></p>
+      <label for="name" data-t="l_name"></label>
+      <input id="name" autocomplete="name">
+      <label for="phone" data-t="l_phone"></label>
+      <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="012-345 6789">
+      <p class="privacy" data-t="privacy"></p>
+      <p class="err" id="conErr" data-t="e_contact"></p>
+    </section>
+
+    <!-- STEP 4: choose SA -->
+    <section class="step" data-step="sa">
+      <h1 data-t="h_sa"></h1>
+      <p class="sub" data-t="s_sa"></p>
+      <div class="summary" id="summary"></div>
+      <div class="grid" id="saGrid"></div>
+    </section>
+  </main>
+
+  <section class="social">
+    <h3 data-t="follow"></h3>
+    <a class="soc tt" href="https://www.tiktok.com/@palataom4s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg><span><b>@palataom4s</b><small>TikTok · Palatao.Ging</small></span></a>
+    <a class="soc tt" href="https://www.tiktok.com/@protonmelinau4s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg><span><b>@protonmelinau4s</b><small>TikTok · Proton Melinau 4S</small></span></a>
+    <a class="soc fb" href="https://www.facebook.com/ProtonInanam4S" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.7v8z"/></svg><span><b>Proton Melinau Auto 4S - Inanam, KK.</b><small>Facebook</small></span></a>
+  </section>
+
+  <footer><b>Palatao.Ging</b> · <span data-t="footer"></span><br>Proton Melinau Auto Sdn Bhd, Inanam, Kota Kinabalu</footer>
+
+  <div class="bar">
+    <div class="in">
+      <button class="btn back hidden" id="backBtn" aria-label="Back">←</button>
+      <button class="btn go hidden" id="nextBtn"></button>
+      <button class="btn wa hidden" id="waBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+        <span id="waLabel">WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ======================= EDIT THIS DATA ======================= */
+const SAS = [
+  {name:"Jeson",   phone:"0193525687",  years:6, color:"blue"},
+  {name:"David",   phone:"0146292349",  years:4, color:"green"},
+  {name:"Hellen",  phone:"0178330025",  years:2, color:"purple"},
+  {name:"Erra",    phone:"0166158795",  years:2, color:"yellow"},
+  {name:"Jocelyn", phone:"0168807252",  years:2, color:"pink"},
+  {name:"Zaty",    phone:"01116049298", years:2, color:"orange"},
+];
+
+// Source: JESON DEC 2026 Proton MASB pricelist (Saga block is still labelled NOV 2026).
+// rows: [variant, OTR price w/o insurance, cash rebate, monthly @9 yrs, soldOut]
+const MODELS = [
+  {id:"saga", name:"Proton Saga", testdrive:true, month:{ms:"Nov 2026",en:"Nov 2026"},
+   tag:{ms:"Serba baharu",en:"All-new"},
+   perks:{ms:["Rebat tunai sehingga RM2,000","Rebat tambahan trade-in RM300","Waranti 5 tahun / 150,000 km · 3x caj buruh percuma"],
+          en:["Cash rebate up to RM2,000","Extra trade-in rebate RM300","5-year / 150,000 km warranty · 3x free labour"]},
+   rows:[["1.5 i-GT Standard AT","RM40,990","RM500","RM433"],
+         ["1.5 i-GT Executive AT","RM46,990","RM1,500","RM497"],
+         ["1.5 i-GT Premium CVT","RM51,990","RM2,000","RM550"]]},
+  {id:"s70mc2", name:"Proton S70 MC2", testdrive:true,
+   tag:{ms:"Model 2026 · baru",en:"2026 model · new"},
+   perks:{ms:["Rebat tunai RM3,000","Rebat tambahan trade-in sehingga RM1,000","6x caj buruh servis PERCUMA","Waranti 5 tahun, tanpa had jarak"],
+          en:["Cash rebate RM3,000","Extra trade-in rebate up to RM1,000","6x FREE service labour","5-year unlimited-mileage warranty"]},
+   rows:[["1.5 i-GT Lite CVT","RM61,800","RM3,000","RM624"],
+         ["1.5 i-GT Prime CVT","RM64,800","RM3,000","RM654"]]},
+  {id:"s70mc1", name:"Proton S70 MC1", testdrive:true,
+   tag:{ms:"Stok terhad",en:"Limited stock"},
+   perks:{ms:["Rebat tunai RM9,000","Rebat tambahan trade-in sehingga RM1,000","Selagi stok masih ada"],
+          en:["Cash rebate RM9,000","Extra trade-in rebate up to RM1,000","While stocks last"]},
+   rows:[["1.5TD Premium","RM81,800","RM9,000","RM826",true],
+         ["1.5TD Flagship","RM91,800","RM9,000","RM927",true],
+         ["1.5TD Flagship X","RM96,800","RM9,000","RM978"]]},
+  {id:"s70rs", name:"Proton S70 RS", testdrive:false,
+   tag:{ms:"Early bird",en:"Early bird"},
+   perks:{ms:["Rebat Early Bird RM5,000","Rebat tambahan trade-in sehingga RM2,000"],
+          en:["Early Bird rebate RM5,000","Extra trade-in rebate up to RM2,000"]},
+   rows:[["1.5TD Premium","RM82,800","RM5,000","RM836"],
+         ["1.5TD Sportline","RM86,800","RM5,000","RM877"]]},
+  {id:"x50", name:"Proton X50", testdrive:true,
+   tag:{ms:"SUV · baru",en:"SUV · new"},
+   perks:{ms:["Rebat tunai sehingga RM12,000","Rebat tambahan trade-in RM2,000","Waranti 5 tahun tanpa had jarak · data 2GB/bulan 5 tahun"],
+          en:["Cash rebate up to RM12,000","Extra trade-in rebate RM2,000","5-year unlimited-mileage warranty · 2GB data/month for 5 years"]},
+   rows:[["1.5TD Executive","RM91,800","RM9,000","RM927"],
+         ["1.5TD Premium","RM103,800","RM10,000","RM1,048"],
+         ["1.5TD Flagship","RM115,300","RM12,000","RM1,164"]]},
+  {id:"x70", name:"Proton X70", testdrive:true,
+   tag:{ms:"SUV",en:"SUV"},
+   perks:{ms:["Rebat tunai sehingga RM11,000","Rebat tambahan trade-in RM2,000"],
+          en:["Cash rebate up to RM11,000","Extra trade-in rebate RM2,000"]},
+   rows:[["1.5TD Executive MC3","RM108,800","RM9,000","RM1,099"],
+         ["1.5TD Premium MC3","RM121,800","RM11,000","RM1,230"]]},
+  {id:"x90", name:"Proton X90", testdrive:true,
+   tag:{ms:"SUV 6/7 tempat duduk",en:"6/7-seater SUV"},
+   perks:{ms:["Rebat tunai RM7,000","Rebat tambahan trade-in RM2,000"],
+          en:["Cash rebate RM7,000","Extra trade-in rebate RM2,000"]},
+   rows:[["1.5TD Lite","RM108,800","RM7,000","RM1,099"],
+         ["1.5TD Prime","RM118,800","RM7,000","RM1,200"],
+         ["1.5TD Prime X","RM124,800","RM7,000","RM1,260"]]},
+];
+const SERVICE_CARS = ["Saga","Persona","Iriz","Exora","S70","X50","X70","X90","e.MAS 7"];
+const TIMES = ["9:00 AM","10:00 AM","11:00 AM","12:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM"];
+
+// Google Sheet lead log: paste the Apps Script web-app URL here (see work/landing/leads_sheet_setup.md).
+// Leave "" to switch logging off.
+const LEADS_URL = "https://script.google.com/macros/s/AKfycbwN7--SdGLps_wObvza5vvO9NdlZKnDczD9Tn3xWNKRU7faCxspVZe8d0_YGylxIizd/exec";
+
+const T = {
+  ms:{
+    official:"Pasukan SA rasmi", footer:"Pasukan Sales Advisor",
+    h_start:"Hai! Apa yang boleh <em>kami bantu?</em>", s_start:"Pilih satu",
+    i_promo:"Promosi Bulan Ini", badge:"Dis", d_promo:"Rebat & tawaran terkini",
+    i_testdrive:"Pandu Uji", d_testdrive:"Tempah pandu uji",
+    i_service:"Temujanji Servis", d_service:"Tempah slot servis kereta anda",
+    i_tradein:"Nilai Trade-In", d_tradein:"Dapatkan harga trade-in kereta lama",
+    i_other:"Soalan Lain", d_other:"Semakan loan & soalan lain",
+    h_model_promo:"Promosi untuk <em>model apa?</em>", h_model_td:"Pandu uji <em>model apa?</em>",
+    h_model_trade:"Nak tukar ke <em>model apa?</em>", s_model:"Pilih model yang anda minati",
+    promo_of:"Promosi", fiesta:"Year-End Drive Fiesta",
+    th_var:"Varian", th_otr:"Harga OTR", th_reb:"Rebat", sold:"Habis dijual", from:"Ansuran dari", per:"/bulan*",
+    fine:"Harga OTR tanpa insurans (Sabah), pinjaman 90% · *Anggaran ansuran 9 tahun, tertakluk kelulusan bank. Selagi stok masih ada · T&amp;C dikenakan.",
+    h_when:"Bila <em>sesuai?</em>", s_when_td:"Pilih tarikh & masa pandu uji", s_when_sv:"Bila nak hantar kereta untuk servis?",
+    l_date:"Tarikh", l_time:"Masa", e_when:"Sila pilih tarikh dan masa.",
+    h_details:"Kereta <em>anda</em>", s_details:"Untuk temujanji servis",
+    l_name:"Nama", l_phone:"No. telefon", l_car:"Kereta yang anda pandu sekarang", l_plate:"No. plat (pilihan)",
+    pick_car:"— Pilih model —", other_car:"Lain-lain / model lama",
+    e_details:"Sila pilih model kereta anda.",
+    h_contact:"Siapa <em>nama anda?</em>", s_contact:"Supaya SA kami kenal anda",
+    e_contact:"Sila isi nama dan no. telefon yang sah.",
+    privacy:"🔒 Kami hanya simpan nama anda dan 4 digit terakhir no. telefon untuk rekod pasukan. No. penuh anda tidak disimpan.",
+    h_sa:"Pilih <em>Sales Advisor</em>", s_sa:"Dengan siapa anda mahu berurusan?",
+    sa_role:"Sales Advisor · Proton Melinau Auto Inanam", years:n=>`${n} tahun pengalaman`,
+    next:"Seterusnya →", interested:"Saya berminat →", pick_sa:"Pilih SA dahulu",
+    lbl:{promo:"Promosi bulan ini",testdrive:"Pandu uji",service:"Temujanji servis",tradein:"Nilai trade-in",other:"Soalan lain"},
+    follow:"Ikuti kami",
+    m_src:"Sumber",
+    req:"Permintaan", m_model:"Model", m_offer:"Promosi dilihat", m_target:"Mahu tukar ke", m_name:"Nama", m_tel:"No. telefon",
+    m_car:"Kereta sekarang", m_plate:"No. plat", m_date:"Tarikh", m_time:"Masa",
+    hello:n=>`Hai ${n}! Saya dari laman Palatao.Ging 👋`,
+    close:{promo:"Boleh kongsi info lanjut & sebut harga? Terima kasih!",
+           testdrive:"Mohon sahkan slot pandu uji ini. Terima kasih!",
+           service:"Mohon sahkan slot servis ini. Terima kasih!",
+           tradein:"Saya akan hantar gambar & butiran kereta lama saya. Terima kasih!",
+           other:"Saya ada soalan, boleh bantu? Terima kasih!"},
+    locale:"ms-MY",
+  },
+  en:{
+    official:"Official SA team", footer:"Sales Advisor team",
+    h_start:"Hi! How can <em>we help?</em>", s_start:"Choose one",
+    i_promo:"Monthly Promotions", badge:"Dec", d_promo:"Latest rebates & offers",
+    i_testdrive:"Test Drive", d_testdrive:"Book a test drive",
+    i_service:"Service Appointment", d_service:"Book a service slot for your car",
+    i_tradein:"Trade-In Valuation", d_tradein:"Get a price for your current car",
+    i_other:"Other Questions", d_other:"Loan check & other enquiries",
+    h_model_promo:"Promotions for <em>which model?</em>", h_model_td:"Test drive <em>which model?</em>",
+    h_model_trade:"Upgrading to <em>which model?</em>", s_model:"Choose the model you're interested in",
+    promo_of:"Promotion", fiesta:"Year-End Drive Fiesta",
+    th_var:"Variant", th_otr:"OTR price", th_reb:"Rebate", sold:"Sold out", from:"Monthly from", per:"*",
+    fine:"OTR price without insurance (Sabah), 90% loan · *Estimated 9-year instalment, subject to bank approval. While stocks last · T&amp;C apply.",
+    h_when:"When suits <em>you?</em>", s_when_td:"Choose a date & time for your test drive", s_when_sv:"When would you like to bring your car in?",
+    l_date:"Date", l_time:"Time", e_when:"Please choose a date and time.",
+    h_details:"Your <em>car</em>", s_details:"For your service appointment",
+    l_name:"Name", l_phone:"Phone number", l_car:"Car you drive now", l_plate:"Plate no. (optional)",
+    pick_car:"— Choose model —", other_car:"Other / older model",
+    e_details:"Please choose your car model.",
+    h_contact:"What's <em>your name?</em>", s_contact:"So our SA knows who you are",
+    e_contact:"Please enter your name and a valid phone number.",
+    privacy:"🔒 We only keep your name and the last 4 digits of your phone number for our team's records. Your full number is not stored.",
+    h_sa:"Choose your <em>Sales Advisor</em>", s_sa:"Who would you like to deal with?",
+    sa_role:"Sales Advisor · Proton Melinau Auto Inanam", years:n=>`${n} years' experience`,
+    next:"Next →", interested:"I'm interested →", pick_sa:"Choose an SA first",
+    lbl:{promo:"Monthly promotion",testdrive:"Test drive",service:"Service appointment",tradein:"Trade-in valuation",other:"Other question"},
+    follow:"Follow us",
+    m_src:"Source",
+    req:"Request", m_model:"Model", m_offer:"Promo seen", m_target:"Upgrading to", m_name:"Name", m_tel:"Phone",
+    m_car:"Current car", m_plate:"Plate no.", m_date:"Date", m_time:"Time",
+    hello:n=>`Hi ${n}! I'm coming from the Palatao.Ging page 👋`,
+    close:{promo:"Could you share more details and a quotation? Thank you!",
+           testdrive:"Please confirm this test drive slot. Thank you!",
+           service:"Please confirm this service slot. Thank you!",
+           tradein:"I'll send photos and details of my current car. Thank you!",
+           other:"I have a question, can you help? Thank you!"},
+    locale:"en-MY",
+  },
+};
+/* ============================================================== */
+
+const FLOWS = {
+  promo:["start","model","promo","contact","sa"], testdrive:["start","model","when","contact","sa"],
+  service:["start","details","when","contact","sa"], tradein:["start","model","contact","sa"], other:["start","contact","sa"],
+};
+const S = {intent:null, model:null, date:"", time:"", name:"", phone:"", car:"", plate:"", sa:null};
+let flow = ["start"], idx = 0;
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let LANG = store.get("pg_lang") || ((navigator.language||"").toLowerCase().startsWith("en") ? "en" : "ms");
+const t = k => T[LANG][k];
+const $ = s => document.querySelector(s);
+/* lead source: ?src=fb|ig|tiktok (or utm_source); falls back to the ad click ids Meta/TikTok add */
+const SOURCE = (() => {
+  const q = new URLSearchParams(location.search);
+  const raw = (q.get("src") || q.get("utm_source") || "").trim().toLowerCase();
+  const names = {fb:"Facebook", facebook:"Facebook", meta:"Facebook", ig:"Instagram", instagram:"Instagram",
+                 tt:"TikTok", tiktok:"TikTok", wa:"WhatsApp", whatsapp:"WhatsApp", google:"Google"};
+  if(raw) return names[raw] || raw.charAt(0).toUpperCase() + raw.slice(1);
+  if(q.has("ttclid")) return "TikTok";
+  if(q.has("fbclid")) return "Facebook";
+  return "";
+})();
+const wa = p => "60" + p.replace(/\D/g,"").replace(/^0/,"");
+
+function setLang(l){
+  LANG = l; store.set("pg_lang", l);
+  document.documentElement.lang = l;
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===l));
+  document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML = t(e.dataset.t));
+  $("#name").placeholder = l==="ms" ? "cth. Ahmad" : "e.g. Ahmad";
+  $("#car").innerHTML = `<option value="">${t("pick_car")}</option>` +
+    [...SERVICE_CARS, t("other_car")].map(c=>`<option${S.car===c?" selected":""}>${c}</option>`).join("");
+  show(false);
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+function show(scroll=true){
+  const id = flow[idx];
+  document.querySelectorAll(".step").forEach(s=>s.classList.toggle("active", s.dataset.step===id));
+  [...$("#progress").children].forEach((b,i)=>b.classList.toggle("on", i <= Math.round(idx/(flow.length-1||1)*3)));
+  $("#backBtn").classList.toggle("hidden", idx===0);
+  $("#nextBtn").classList.toggle("hidden", !["promo","when","details","contact"].includes(id));
+  $("#waBtn").classList.toggle("hidden", id!=="sa");
+  $("#nextBtn").textContent = id==="promo" ? t("interested") : t("next");
+  if(id==="model") renderModels();
+  if(id==="promo") renderPromo();
+  if(id==="when")  renderWhen();
+  if(id==="sa")    renderSA();
+  if(scroll) window.scrollTo({top:0,behavior:"smooth"});
+}
+const go = () => { idx++; show(); };
+
+/* step 1 */
+document.querySelectorAll("[data-intent]").forEach(b=>b.onclick=()=>{
+  S.intent=b.dataset.intent; S.model=null; S.sa=null;
+  flow = FLOWS[S.intent]; idx=0; go();
+});
+
+/* model */
+function renderModels(){
+  const td = S.intent==="testdrive";
+  $("#modelTitle").innerHTML = t(td ? "h_model_td" : S.intent==="tradein" ? "h_model_trade" : "h_model_promo");
+  const list = MODELS.filter(m => !td || m.testdrive);
+  $("#modelGrid").innerHTML = list.map(m=>`
+    <button class="tile${S.model===m.id?" sel":""}" data-m="${m.id}">
+      <span class="t">${m.name}</span><span class="d">${m.tag[LANG]}</span>
+    </button>`).join("");
+  $("#modelGrid").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{ S.model=b.dataset.m; go(); });
+}
+const model = () => MODELS.find(m=>m.id===S.model);
+
+/* promo */
+function renderPromo(){
+  const m = model();
+  const month = m.month ? m.month[LANG] : (LANG==="ms" ? "Disember 2026" : "December 2026");
+  $("#promoCard").innerHTML = `
+    <div class="promo">
+      <div class="top"><p>${t("promo_of")} ${month} · ${t("fiesta")}</p><h2>${m.name}</h2></div>
+      <div class="perks">${m.perks[LANG].map(p=>`<div class="perk">${p}</div>`).join("")}</div>
+      <table>
+        <tr class="th"><td>${t("th_var")}</td><td>${t("th_otr")}</td><td>${t("th_reb")}</td></tr>
+        ${m.rows.map(([n,otr,reb,mo,sold])=>`<tr${sold?' class="sold"':''}>
+          <td>${n}${sold?`<span class="soldtag">${t("sold")}</span>`:`<span class="mo">${t("from")} ${mo}${t("per")}</span>`}</td>
+          <td>${otr}</td><td class="reb">-${reb}</td></tr>`).join("")}
+      </table>
+      <p class="fine">${t("fine")}</p>
+    </div>`;
+}
+
+/* when */
+function renderWhen(){
+  const d = $("#date"), tm = new Date();
+  tm.setDate(tm.getDate()+1);
+  d.min = tm.toISOString().slice(0,10);
+  d.value = S.date; d.onchange = () => S.date = d.value;
+  $("#whenSub").textContent = t(S.intent==="service" ? "s_when_sv" : "s_when_td");
+  $("#slots").innerHTML = TIMES.map(x=>`<button class="slot${S.time===x?" sel":""}">${x}</button>`).join("");
+  $("#slots").querySelectorAll(".slot").forEach(b=>b.onclick=()=>{
+    S.time=b.textContent; $("#slots").querySelectorAll(".slot").forEach(x=>x.classList.toggle("sel",x===b));
+  });
+  $("#whenErr").style.display="none";
+}
+
+/* next button validation */
+$("#nextBtn").onclick = () => {
+  const id = flow[idx];
+  if(id==="when" && (!S.date || !S.time)){ $("#whenErr").style.display="block"; return; }
+  if(id==="details"){
+    S.car=$("#car").value; S.plate=$("#plate").value.trim().toUpperCase();
+    if(!S.car){ $("#detErr").style.display="block"; return; }
+    $("#detErr").style.display="none";
+  }
+  if(id==="contact"){
+    S.name=$("#name").value.trim(); S.phone=$("#phone").value.trim();
+    const digits=S.phone.replace(/\D/g,"");
+    if(!S.name || digits.length<9 || digits.length>13){ $("#conErr").style.display="block"; return; }
+    $("#conErr").style.display="none";
+  }
+  go();
+};
+$("#backBtn").onclick = () => { idx = Math.max(0, idx-1); show(); };
+
+/* SA */
+function fmtDate(s){ if(!s) return ""; return new Date(s+"T00:00").toLocaleDateString(t("locale"),{weekday:"short",day:"numeric",month:"short",year:"numeric"}); }
+function points(){
+  // [label, value] pairs: the facts the SA needs, in point form
+  const P = [], m = S.model && model();
+  if(m) P.push([S.intent==="tradein" ? t("m_target") : t("m_model"), m.name]);
+  if(S.intent==="promo" && m) P.push([t("m_offer"), m.perks[LANG].slice(0,2).join(" + ")]);
+  if(S.name) P.unshift([t("m_name"), S.name]);
+  if(S.intent==="service"){
+    P.push([t("m_tel"), S.phone], [t("m_car"), SERVICE_CARS.includes(S.car) ? "Proton "+S.car : S.car]);
+    if(S.plate) P.push([t("m_plate"), S.plate]);
+  }
+  if(S.date) P.push([t("m_date"), fmtDate(S.date)], [t("m_time"), S.time]);
+  if(SOURCE) P.push([t("m_src"), SOURCE]);
+  return P;
+}
+const title = () => `${t("req")}: ${t("lbl")[S.intent]}`;
+function waMessage(sa){
+  return [t("hello")(sa.name), "", `*${title().toUpperCase()}*`,
+          ...points().map(([k,v])=>`• ${k}: ${v}`), "", t("close")[S.intent]].join("\n");
+}
+function renderSA(){
+  $("#summary").innerHTML = `<b>${title()}</b>` + points().map(([k,v])=>`<br>• ${k}: ${v}`).join("");
+  $("#saGrid").innerHTML = SAS.map((s,i)=>`
+    <button class="tile sa${S.sa===i?" sel":""}" data-i="${i}">
+      <span class="avatar c-${s.color}">${s.name[0]}</span>
+      <span><span class="t">${s.name}</span><span class="d">${t("sa_role")}</span><div class="exp">★ ${t("years")(s.years)}</div></span>
+    </button>`).join("");
+  $("#saGrid").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{ S.sa=+b.dataset.i; renderSA(); });
+  $("#waBtn").disabled = S.sa===null;
+  $("#waLabel").textContent = S.sa===null ? t("pick_sa") : `WhatsApp ${SAS[S.sa].name}`;
+}
+function logLead(sa){
+  if(!LEADS_URL) return;
+  const lead = {
+    name: S.name,
+    last4: S.phone.replace(/\D/g,"").slice(-4),   // only the last 4 digits ever leave the phone
+    request: T.en.lbl[S.intent],
+    model: S.model ? model().name : (S.intent==="service" ? "Service: Proton "+S.car : ""),
+    sa: sa.name,
+    source: SOURCE || "Direct",
+    lang: LANG==="ms" ? "BM" : "EN",
+  };
+  try{ navigator.sendBeacon(LEADS_URL, new Blob([JSON.stringify(lead)], {type:"text/plain"})); }catch(e){}
+}
+$("#waBtn").onclick = () => {
+  if(S.sa===null) return;
+  const sa = SAS[S.sa];
+  logLead(sa);
+  const msg = waMessage(sa);
+  window.location.href = `https://wa.me/${wa(sa.phone)}?text=${encodeURIComponent(msg)}`;
+};
+
+setLang(LANG);
+
+/* Hosts like Netlify can pin their own badge to the bottom of the screen.
+   Lift our button bar above it so the WhatsApp button is never covered. */
+function liftBar(){
+  const badge = document.getElementById("nl-badge-frame");
+  const r = badge && badge.offsetHeight ? badge.getBoundingClientRect() : null;
+  const lift = r && r.top < innerHeight ? Math.ceil(innerHeight - r.top) : 0;
+  $(".bar").style.paddingBottom = lift ? `calc(${lift + 10}px + env(safe-area-inset-bottom))` : "";
+  $("main").style.paddingBottom = lift ? `${110 + lift}px` : "";
+  $("footer").style.paddingBottom = lift ? `${100 + lift}px` : "";
+}
+let watched = null;
+new MutationObserver(() => {
+  const badge = document.getElementById("nl-badge-frame");
+  if(badge && badge !== watched){
+    watched = badge;
+    new MutationObserver(liftBar).observe(badge, {attributes:true});   // badge resizes / hides
+    badge.addEventListener("load", liftBar);
+  }
+  liftBar();
+}).observe(document.body, {childList:true});                            // badge gets added
+addEventListener("resize", liftBar);
+setTimeout(liftBar, 1500); setTimeout(liftBar, 4000);
+</script>
+</body>
+</html>
